@@ -1,1011 +1,130 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dr. Sudip Kunwar — Precision Agriculture</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-
-  :root{
-    --ink:        #11251c;
-    --ink-soft:   #2b4136;
-    --paper:      #faf7ee;
-    --paper-2:    #f2ede0;
-    --card:       #ffffff;
-    --line:       #e4dcc6;
-    --gold:       #b8862f;
-    --gold-deep:  #8f6320;
-    --gold-tint:  #f4ead1;
-    --rust:       #ad4a2c;
-    --rust-tint:  #faeae3;
-    --sage:       #5b7a63;
-    --muted:      #6e6557;
-    --linkedin:   #0a66c2;
-    --linkedin-tint: #e8f1fb;
-    --xblack:     #0f1419;
-    --xblack-tint:#eef0f1;
-    --font-display: 'Fraunces', serif;
-    --font-body: 'Inter', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-    --radius: 14px;
-    --shadow-sm: 0 1px 2px rgba(17,37,28,.06), 0 1px 1px rgba(17,37,28,.04);
-    --shadow-md: 0 10px 30px -12px rgba(17,37,28,.18);
-    --shadow-lg: 0 24px 60px -16px rgba(17,37,28,.28);
-  }
-
-  html{scroll-behavior:smooth;}
-  body{
-    font-family:var(--font-body);
-    background:var(--paper);
-    color:var(--ink);
-    line-height:1.65;
-    font-size:15.5px;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:var(--gold-deep);text-decoration:none;}
-  a:hover{color:var(--rust);}
-  ::selection{background:var(--gold-tint);color:var(--ink);}
-
-  body::before{
-    content:'';position:fixed;inset:0;pointer-events:none;z-index:2000;opacity:.025;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* ── NAV ── */
-  header{
-    position:sticky;top:0;z-index:1000;
-    background:rgba(17,37,28,.92);
-    backdrop-filter:blur(10px) saturate(140%);
-    border-bottom:1px solid rgba(184,134,47,.25);
-  }
-  nav{
-    max-width:1140px;margin:0 auto;
-    display:flex;align-items:center;justify-content:space-between;
-    padding:.85rem 1.4rem;gap:1rem;
-  }
-  .nav-brand{color:#f5efe0;font-family:var(--font-display);font-weight:600;font-size:1.12rem;letter-spacing:.01em;white-space:nowrap;}
-  .nav-brand span{color:var(--gold);font-style:italic;font-weight:500;}
-  .nav-links{display:flex;list-style:none;gap:.1rem;flex-wrap:wrap;}
-  .nav-links a{
-    color:rgba(245,239,224,.72);padding:.4rem .7rem;border-radius:7px;
-    font-size:.79rem;font-weight:600;letter-spacing:.01em;
-    transition:background .2s,color .2s;white-space:nowrap;
-  }
-  .nav-links a:hover{background:rgba(184,134,47,.18);color:#f5efe0;}
-  .hamburger{display:none;background:none;border:none;cursor:pointer;padding:.3rem;}
-  .hamburger span{display:block;width:22px;height:2px;background:#f5efe0;margin:5px 0;transition:.3s;}
-  @media(max-width:820px){
-    .hamburger{display:block;}
-    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(17,37,28,.98);flex-direction:column;padding:.5rem 1rem 1rem;gap:.1rem;}
-    .nav-links.open{display:flex;}
-    .nav-links a{display:block;font-size:.86rem;padding:.55rem .8rem;}
-  }
-
-  /* ── HERO ── */
-  .hero{
-    position:relative;overflow:hidden;
-    background:
-      radial-gradient(ellipse 900px 500px at 14% -10%, rgba(184,134,47,.35), transparent 60%),
-      radial-gradient(ellipse 700px 500px at 100% 0%, rgba(91,122,99,.4), transparent 55%),
-      linear-gradient(160deg, #0d1d15 0%, #11251c 45%, #1a3327 100%);
-    padding:4.4rem 1.4rem 3rem;
-    color:#f5efe0;
-  }
-  .field-rows{
-    position:absolute;inset:0;opacity:.16;
-    background-image:repeating-linear-gradient(100deg, transparent, transparent 26px, rgba(245,239,224,.5) 26px, rgba(245,239,224,.5) 27px);
-    mask-image:linear-gradient(to bottom, transparent, black 35%, black 75%, transparent);
-  }
-
-  .hero-aerial{
-    position:absolute;top:0;right:0;bottom:0;
-    width:50%;z-index:1;pointer-events:none;
-    isolation:isolate;
-  }
-
-  .hero-aerial-slide{
-    position:absolute;inset:0;
-    opacity:0;
-    transition:opacity 1.8s ease-in-out;
-  }
-  .hero-aerial-slide.active{ opacity:1; }
-
-  .hero-aerial-slide img{
-    width:100%;height:100%;
-    object-fit:cover;object-position:center;
-    opacity:.6;
-    mix-blend-mode:luminosity;
-    -webkit-mask-image:
-      linear-gradient(to right,  transparent 0%, black 52%, black 85%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%),
-      radial-gradient(ellipse 80% 90% at 72% 50%, black 55%, transparent 100%);
-    -webkit-mask-composite:source-in,source-in;
-    mask-image:
-      linear-gradient(to right,  transparent 0%, black 52%, black 85%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%),
-      radial-gradient(ellipse 80% 90% at 72% 50%, black 55%, transparent 100%);
-    mask-composite:intersect;
-    -webkit-mask-composite:source-in;
-  }
-
-  .hero-aerial::after{
-    content:'';position:absolute;inset:0;z-index:2;
-    background:
-      linear-gradient(120deg, rgba(13,29,21,.85) 0%, rgba(13,29,21,.25) 32%, rgba(184,134,47,.12) 55%, rgba(91,122,99,.18) 100%),
-      radial-gradient(ellipse 70% 70% at 75% 45%, transparent 40%, rgba(13,29,21,.55) 100%);
-  }
-
-  .slideshow-dots{
-    position:absolute;bottom:1.1rem;right:1.6rem;
-    z-index:3;display:flex;gap:.45rem;align-items:center;
-  }
-  .slideshow-dot{
-    width:7px;height:7px;border-radius:50%;
-    background:rgba(245,239,224,.3);
-    border:1px solid rgba(184,134,47,.4);
-    cursor:pointer;
-    transition:background .4s,transform .3s;
-  }
-  .slideshow-dot.active{background:var(--gold);transform:scale(1.35);}
-
-  @media(max-width:900px){
-    .hero-aerial{width:100%;opacity:.5;}
-    .hero-aerial-slide img{opacity:.35;}
-  }
-  @media(max-width:620px){
-    .hero-aerial{display:none;}
-    .slideshow-dots{display:none;}
-  }
-
-  .hero-inner{
-    position:relative;z-index:2;
-    max-width:1140px;margin:0 auto;
-    display:grid;grid-template-columns:auto 1fr;gap:2.8rem;align-items:center;
-  }
-  .hero-text{max-width:540px;margin-right:auto;}
-  .hero-photo-placeholder{
-    width:148px;height:148px;border-radius:50%;
-    border:2px solid rgba(184,134,47,.55);
-    background:radial-gradient(circle at 32% 28%, rgba(184,134,47,.35), rgba(91,122,99,.25));
-    display:flex;align-items:center;justify-content:center;
-    font-size:3.1rem;flex-shrink:0;
-    box-shadow:0 0 0 7px rgba(245,239,224,.05),var(--shadow-lg);
-  }
-  .eyebrow{
-    font-family:var(--font-mono);font-size:.72rem;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--gold);margin-bottom:.55rem;
-    display:flex;align-items:center;gap:.5rem;
-  }
-  .eyebrow::before{content:'';width:22px;height:1px;background:var(--gold);}
-  .hero-text h1{font-family:var(--font-display);font-size:clamp(2.1rem,4vw,2.85rem);font-weight:600;letter-spacing:-.01em;line-height:1.06;margin-bottom:.5rem;}
-  .hero-text h1 em{color:var(--gold);font-style:italic;font-weight:500;}
-  .hero-text .role{font-size:.97rem;color:rgba(245,239,224,.82);margin-bottom:.7rem;font-weight:500;}
-  .hero-text .tagline{font-size:.92rem;color:rgba(245,239,224,.62);max-width:560px;margin-bottom:1.3rem;line-height:1.6;}
-  .hero-actions{display:flex;gap:.65rem;flex-wrap:wrap;margin-bottom:1.3rem;}
-  .btn{padding:.55rem 1.2rem;border-radius:8px;font-size:.82rem;font-weight:700;cursor:pointer;border:none;transition:.2s;display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;letter-spacing:.01em;}
-  .btn-orange{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#1a1306;box-shadow:0 6px 18px -6px rgba(184,134,47,.55);}
-  .btn-orange:hover{transform:translateY(-2px);box-shadow:0 10px 24px -6px rgba(184,134,47,.65);}
-  .btn-outline{background:rgba(245,239,224,.04);color:#f5efe0;border:1.5px solid rgba(245,239,224,.3);}
-  .btn-outline:hover{border-color:var(--gold);background:rgba(184,134,47,.12);color:#f5efe0;}
-  .hero-stats{display:flex;gap:1.7rem;flex-wrap:wrap;}
-  .hero-stat a{text-decoration:none;color:inherit;display:block;}
-  .hero-stat .val{font-family:var(--font-display);font-size:1.55rem;font-weight:600;color:var(--gold);line-height:1;}
-  .hero-stat .lab{font-size:.68rem;color:rgba(245,239,224,.5);text-transform:uppercase;letter-spacing:.09em;margin-top:.15rem;}
-  .socials{display:flex;gap:.5rem;margin-top:1.1rem;flex-wrap:wrap;}
-  .socials a{width:33px;height:33px;border-radius:8px;background:rgba(245,239,224,.07);border:1px solid rgba(245,239,224,.1);display:flex;align-items:center;justify-content:center;color:rgba(245,239,224,.78);transition:.2s;}
-  .socials a:hover{background:var(--gold);color:#1a1306;border-color:var(--gold);transform:translateY(-2px);}
-  @media(max-width:620px){
-    .hero-inner{grid-template-columns:1fr;gap:1.2rem;text-align:left;}
-    .hero-photo-placeholder{width:92px;height:92px;font-size:2rem;}
-    .hero-text{max-width:none;}
-  }
-
-  /* ── DRONE SCAN STRIP ── */
-  .drone-strip{position:relative;height:54px;overflow:hidden;background:linear-gradient(90deg, #0d1d15, #1a3327 50%, #0d1d15);border-top:1px solid rgba(184,134,47,.25);border-bottom:1px solid rgba(184,134,47,.25);}
-  .drone-strip .scan-track{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg, transparent, transparent 38px, rgba(184,134,47,.18) 38px, rgba(184,134,47,.18) 39px);}
-
-  .drone-flight{
-    position:absolute;top:50%;left:-70px;
-    animation:dronefly 19s cubic-bezier(.42,0,.58,1) infinite;
-  }
-  .drone-bob{
-    display:block;
-    animation:dronebob 2.1s ease-in-out infinite;
-    filter:drop-shadow(0 5px 8px rgba(0,0,0,.45));
-  }
-  .drone-anim{display:block;}
-  .drone-shadow{animation:shadowpulse 2.1s ease-in-out infinite;transform-origin:35px 34px;}
-  .rotor-blur{animation:rotorspin .09s linear infinite;transform-origin:center;}
-  .scan-beam{transform-origin:center;animation:beampulse 1.6s ease-in-out infinite;}
-
-  @keyframes dronefly{
-    from{transform:translate(0,-50%);}
-    to{transform:translate(calc(100vw + 140px),-50%);}
-  }
-  @keyframes dronebob{
-    0%,100%{transform:translateY(0) rotate(-1.2deg);}
-    50%{transform:translateY(-3.5px) rotate(1.2deg);}
-  }
-  @keyframes shadowpulse{
-    0%,100%{opacity:.35;transform:scaleX(1);}
-    50%{opacity:.2;transform:scaleX(.85);}
-  }
-  @keyframes rotorspin{
-    0%,100%{opacity:.55;}
-    50%{opacity:.2;}
-  }
-  @keyframes beampulse{0%,100%{opacity:.15;}50%{opacity:.55;}}
-  @media(prefers-reduced-motion:reduce){
-    .drone-flight,.drone-bob,.drone-shadow,.rotor-blur,.scan-beam,.reveal{animation:none !important;transition:none !important;}
-  }
-
-  /* ── LAYOUT ── */
-  .main{max-width:1140px;margin:0 auto;padding:2.6rem 1.4rem 1rem;}
-
-  /* ── CARD ── */
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);margin-bottom:1.5rem;overflow:hidden;transition:box-shadow .25s;}
-  .card:hover{box-shadow:var(--shadow-md);}
-  .card-header{display:flex;align-items:center;justify-content:space-between;padding:1.05rem 1.4rem;cursor:pointer;user-select:none;gap:.75rem;border-bottom:1px solid transparent;transition:background .2s;}
-  .card-header:hover{background:var(--paper-2);}
-  .card-header.open{border-bottom-color:var(--line);}
-  .card-title{display:flex;align-items:center;gap:.75rem;font-family:var(--font-display);font-weight:600;font-size:1.12rem;color:var(--ink);}
-  .card-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--gold-tint),#fff);border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
-  .caret{color:var(--muted);font-size:.7rem;transition:transform .3s;margin-left:auto;}
-  .caret.open{transform:rotate(180deg);}
-  .card-body{display:none;padding:0 1.4rem 1.5rem;}
-  .card-body.open{display:block;}
-
-  /* ── ABOUT ── */
-  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;}
-  .about-grid p{color:var(--muted);font-size:.9rem;margin-bottom:.8rem;}
-  .about-grid p:last-child{margin-bottom:0;}
-  .research-chips{display:flex;flex-wrap:wrap;gap:.5rem;}
-  .chip{background:var(--paper-2);color:var(--ink-soft);border:1px solid var(--line);border-radius:20px;padding:.32rem .8rem;font-size:.77rem;font-weight:600;}
-  .chip-orange{background:var(--rust-tint);color:var(--rust);border-color:#f0c8b5;}
-  .label-sm{font-weight:700;color:var(--gold-deep);margin-bottom:.7rem;font-size:.74rem;text-transform:uppercase;letter-spacing:.09em;font-family:var(--font-mono);}
-  @media(max-width:680px){.about-grid{grid-template-columns:1fr;}}
-
-  /* ── TABS / TIMELINE ── */
-  .tab-row{display:flex;gap:.4rem;margin-bottom:1.2rem;flex-wrap:wrap;}
-  .tab-btn{padding:.42rem 1rem;border-radius:20px;border:1.5px solid var(--line);background:none;font-size:.8rem;font-weight:700;cursor:pointer;color:var(--muted);transition:.2s;}
-  .tab-btn.active{background:var(--ink);border-color:var(--ink);color:#f5efe0;}
-  .tab-panel{display:none;}
-  .tab-panel.active{display:block;}
-  .tl-item{display:grid;grid-template-columns:112px 1fr;gap:.75rem 1.1rem;margin-bottom:1.3rem;position:relative;}
-  .tl-item::before{content:'';position:absolute;left:127px;top:.4rem;bottom:-1.3rem;width:2px;background:var(--line);}
-  .tl-item:last-child::before{display:none;}
-  .tl-date{font-family:var(--font-mono);font-size:.72rem;font-weight:600;color:var(--rust);text-align:right;padding-top:.15rem;line-height:1.45;}
-  .tl-body{position:relative;padding-left:.9rem;}
-  .tl-body::before{content:'';position:absolute;left:-6px;top:.45rem;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 2px var(--gold);}
-  .tl-body h3{font-family:var(--font-display);font-size:1rem;color:var(--ink);font-weight:600;}
-  .tl-body h4{font-size:.85rem;font-weight:600;color:var(--ink-soft);margin-bottom:.25rem;}
-  .tl-body p,.tl-body li{font-size:.84rem;color:var(--muted);}
-  .tl-body ul{padding-left:1.1rem;margin-top:.3rem;}
-  .tl-body ul li{margin-bottom:.22rem;}
-  .tl-tag{display:inline-block;font-family:var(--font-mono);font-size:.66rem;font-weight:600;background:var(--rust-tint);color:var(--rust);border-radius:4px;padding:.12rem .5rem;margin-bottom:.4rem;letter-spacing:.04em;}
-
-  /* ── PUBLICATIONS ── */
-  .pub-year-group{margin-bottom:.65rem;}
-  .pub-year-btn{width:100%;display:flex;align-items:center;justify-content:space-between;background:var(--paper-2);border:1px solid var(--line);border-radius:9px;padding:.65rem 1.05rem;cursor:pointer;font-weight:700;color:var(--ink);font-size:.9rem;transition:.2s;font-family:var(--font-display);}
-  .pub-year-btn:hover{background:var(--gold-tint);}
-  .pub-year-btn .yr-caret{color:var(--muted);font-size:.7rem;transition:.25s;}
-  .pub-year-btn.open .yr-caret{transform:rotate(180deg);}
-  .pub-list{display:none;padding:.4rem 0 .5rem;}
-  .pub-list.open{display:block;}
-  .pub-item{border-left:3px solid var(--gold);padding:.75rem .95rem .75rem 1.05rem;margin:.55rem 0;border-radius:0 9px 9px 0;background:var(--card);transition:box-shadow .2s,border-color .2s;}
-  .pub-item:hover{box-shadow:0 4px 16px rgba(184,134,47,.14);border-left-color:var(--rust);}
-  .pub-item h4{font-size:.87rem;color:var(--ink);font-weight:600;margin-bottom:.28rem;line-height:1.5;}
-  .pub-item h4 a{color:var(--ink);}
-  .pub-item h4 a:hover{color:var(--rust);}
-  .pub-item .authors{font-size:.78rem;color:var(--muted);margin-bottom:.2rem;}
-  .pub-item .journal{font-size:.78rem;color:var(--gold-deep);font-style:italic;font-family:var(--font-mono);}
-
-  /* ── AWARDS ── */
-  .awards-toggle-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem;flex-wrap:wrap;gap:.5rem;}
-  .awards-summary{font-size:.83rem;color:var(--muted);}
-  .btn-sm{padding:.34rem .9rem;font-size:.78rem;border-radius:7px;font-weight:700;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer;transition:.2s;}
-  .btn-sm:hover{background:var(--ink);color:#f5efe0;}
-  .awards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;}
-  @media(max-width:700px){.awards-grid{grid-template-columns:repeat(2,1fr);}}
-  @media(max-width:460px){.awards-grid{grid-template-columns:1fr;}}
-  .award-card{background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 9px 9px 0;padding:.75rem .9rem;transition:box-shadow .2s,transform .2s;}
-  .award-card:hover{box-shadow:0 4px 16px rgba(17,37,28,.1);transform:translateY(-1px);}
-  .award-year{font-family:var(--font-mono);font-size:.68rem;font-weight:700;color:var(--rust);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.28rem;}
-  .award-card h4{font-family:var(--font-display);font-size:.86rem;font-weight:600;color:var(--ink);margin-bottom:.2rem;}
-  .award-card p{font-size:.78rem;color:var(--muted);}
-  .awards-hidden{display:none;}
-  .awards-hidden.open{display:block;}
-
-  /* ── PRESENTATIONS ── */
-  .pres-item{border-left:3px solid var(--sage);padding:.7rem .95rem .7rem 1.05rem;margin-bottom:.65rem;border-radius:0 9px 9px 0;background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:box-shadow .2s;}
-  .pres-item:hover{box-shadow:0 4px 16px rgba(91,122,99,.14);}
-  .pres-item h4{font-size:.86rem;font-weight:600;color:var(--ink);margin-bottom:.22rem;}
-  .pres-item .venue{font-size:.78rem;font-weight:700;color:var(--sage);margin-bottom:.1rem;}
-  .pres-item .loc{font-size:.75rem;color:var(--muted);}
-  .pres-hidden{display:none;}
-  .pres-hidden.open{display:block;}
-
-  /* ── SKILLS ── */
-  .skills-two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;}
-  .skill-group h4{font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--gold-deep);margin-bottom:.65rem;text-transform:uppercase;letter-spacing:.08em;}
-  .skill-tags{display:flex;flex-wrap:wrap;gap:.45rem;}
-  .stag{background:var(--paper-2);border:1px solid var(--line);border-radius:7px;padding:.32rem .75rem;font-size:.78rem;font-weight:600;color:var(--ink-soft);}
-  .stag.hi{background:var(--gold-tint);color:var(--gold-deep);border-color:#e9d3a3;}
-  .stag.or{background:var(--rust-tint);color:var(--rust);border-color:#f0c8b5;}
-  @media(max-width:680px){.skills-two-col{grid-template-columns:1fr;}}
-
-  /* ── PAGE GRID: main content column + persistent sticky sidebar ── */
-  .page-grid{display:grid;grid-template-columns:1fr 300px;gap:1.5rem;align-items:start;}
-  .content-col{min-width:0;}
-  .feed-sidebar{position:sticky;top:5.2rem;display:flex;flex-direction:column;gap:1.1rem;}
-  @media(max-width:960px){
-    .page-grid{grid-template-columns:1fr;}
-    .feed-sidebar{position:static;flex-direction:row;flex-wrap:wrap;}
-    .feed-sidebar .feed-panel{flex:1 1 280px;}
-  }
-  @media(max-width:620px){
-    .feed-sidebar{flex-direction:column;}
-  }
-
-  /* ── SOCIAL FEEDS ── */
-  .feed-panel{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--paper-2);display:flex;flex-direction:column;box-shadow:var(--shadow-sm);}
-  .feed-panel-header{padding:.85rem .95rem;display:flex;align-items:center;gap:.6rem;border-bottom:1px solid var(--line);background:var(--card);flex-shrink:0;}
-  .feed-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;}
-  .feed-icon.li{background:var(--linkedin);}
-  .feed-icon.xf{background:var(--xblack);}
-  .feed-panel-header h4{font-family:var(--font-display);font-size:.9rem;font-weight:600;color:var(--ink);line-height:1.2;}
-  .feed-panel-header p{font-size:.7rem;color:var(--muted);}
-  .feed-follow-btn{margin-left:auto;padding:.3rem .65rem;border-radius:7px;font-size:.68rem;font-weight:700;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);white-space:nowrap;transition:.2s;}
-  .feed-follow-btn:hover{border-color:var(--gold);color:var(--gold-deep);}
-  .feed-embed-slot{
-    height:500px;overflow:hidden;
-    background:#fff;padding:.9rem .95rem;
-    font-size:.8rem;color:var(--muted);
-    display:flex;flex-direction:column;gap:.6rem;
-  }
-  .feed-embed-slot > *{max-width:100%;}
-  @media(max-width:620px){
-    .feed-embed-slot{height:400px;}
-  }
-  .feed-embed-slot .feed-placeholder-note{
-    font-family:var(--font-mono);font-size:.68rem;color:var(--gold-deep);
-    background:var(--gold-tint);border:1px dashed #e9d3a3;border-radius:8px;
-    padding:.6rem .7rem;line-height:1.55;
-  }
-  .feed-embed-slot .feed-placeholder-note code{background:rgba(255,255,255,.6);padding:.05rem .3rem;border-radius:4px;}
-
-  /* ── CONTACT ── */
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
-  .contact-card{background:var(--paper-2);border:1px solid var(--line);border-radius:11px;padding:1.1rem;display:flex;gap:.8rem;align-items:flex-start;transition:.2s;}
-  .contact-card:hover{box-shadow:var(--shadow-sm);transform:translateY(-1px);}
-  .contact-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--ink),var(--ink-soft));color:var(--gold);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
-  .contact-card h4{font-family:var(--font-mono);font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.25rem;}
-  .contact-card p,.contact-card a{font-size:.86rem;color:var(--ink);}
-  @media(max-width:680px){.contact-grid{grid-template-columns:1fr;}}
-
-  footer{text-align:center;padding:1.8rem 1.4rem;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);margin-top:1rem;font-family:var(--font-mono);}
-
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1);}
-  .reveal.shown{opacity:1;transform:none;}
-</style>
-</head>
-<body>
-
-<header>
-  <nav>
-    <div class="nav-brand"><span>Dr. </span>Sudip Kunwar </div>
-    <button class="hamburger" id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#edu-exp">Education &amp; Experience</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#awards">Awards</a></li>
-      <li><a href="#presentations">Presentations</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#feeds">Latest Activity</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-</header>
-
-<section class="hero" id="home">
-  <div class="field-rows"></div>
-  <div class="hero-aerial" id="heroSlideshow"></div>
-  <div class="slideshow-dots" id="slideshowDots"></div>
-
-  <div class="hero-inner">
-    <img src="./assets/images/profile.jpg" alt="Dr. Sudip Kunwar" class="hero-photo-placeholder" style="object-fit:cover; object-position: center 20%;">
-    <div class="hero-text">
-      <div class="eyebrow">Langston University</div>
-      <h1>Sudip Kunwar, <em>Ph.D.</em></h1>
-      <div class="role">Assistant Professor · Biosystem Engineering &amp; Precision Agriculture</div>
-      <p class="tagline">Advancing sustainable farming through UAV remote sensing, AI-driven phenotyping, and genomic prediction.</p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-outline"> Contact</a>
-        <a href="./assets/documents/Sudip_Kunwar_CV.pdf" download class="btn btn-outline">⬇ Download CV</a>
-        <a href="#publications" class="btn btn-outline"> Research</a>
-      </div>
-      <div class="hero-stats">
-        <div class="hero-stat"><a href="https://scholar.google.com/citations?user=iSagvUEAAAAJ&hl=en" target="_blank"><div class="val">450+</div><div class="lab">Citations</div></a></div>
-        <div class="hero-stat"><a href="https://scholar.google.com/citations?user=iSagvUEAAAAJ&hl=en" target="_blank"><div class="val">15+</div><div class="lab">Publications</div></a></div>
-        <div class="hero-stat"><a href="https://scholar.google.com/citations?user=iSagvUEAAAAJ&hl=en" target="_blank"><div class="val">7</div><div class="lab">h-Index</div></a></div>
-        <div class="hero-stat"><div class="val">7+</div><div class="lab">Years Research</div></div>
-      </div>
-      <div class="socials">
-        <a href="https://github.com/skunwar3" title="GitHub" target="_blank"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.72-4.03-1.42-4.03-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.19.7.8.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
-        <a href="https://scholar.google.com/citations?user=iSagvUEAAAAJ&hl=en" title="Google Scholar" target="_blank"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.16 4.44L24 9.5z"/></svg></a>
-        <a href="https://www.researchgate.net/profile/Sudip-Kunwar-2" title="ResearchGate" target="_blank"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.121 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .077.53h-.005a3.334 3.334 0 0 0 .113.438c.245.743.65 1.303 1.214 1.68.565.376 1.256.564 2.075.564.8 0 1.536-.213 2.105-.603.57-.39.94-.916 1.175-1.65.076-.235.135-.558.177-.897a10.93 10.93 0 0 0 .043-1.118v-.645c0-.431-.014-.792-.043-1.118-.042-.34-.1-.663-.177-.898-.234-.735-.604-1.26-1.174-1.65-.57-.39-1.306-.602-2.106-.602z"/></svg></a>
-        <a href="https://www.linkedin.com/in/skunwar3/" title="LinkedIn" target="_blank"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.065 2.065 0 1 1 0-4.13 2.065 2.065 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45C23.2 24 24 23.23 24 22.27V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-        <a href="https://twitter.com/SudipKunwar" title="Twitter/X" target="_blank"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="drone-strip">
-  <div class="scan-track"></div>
-  <div class="drone-flight">
-    <div class="drone-bob">
-      <svg class="drone-anim" width="70" height="40" viewBox="0 0 70 40" xmlns="http://www.w3.org/2000/svg">
-        <ellipse class="scan-beam" cx="35" cy="34" rx="21" ry="3.6" fill="#b8862f"/>
-        <ellipse class="drone-shadow" cx="35" cy="34" rx="14" ry="2.4" fill="#000"/>
-        <line x1="18" y1="18" x2="52" y2="18" stroke="#e9e2cf" stroke-width="1.6" opacity=".9"/>
-        <line x1="35" y1="8" x2="35" y2="24" stroke="#e9e2cf" stroke-width="1.6" opacity=".9"/>
-        <ellipse class="rotor-blur" cx="18" cy="18" rx="8.5" ry="2.4" fill="#f5efe0"/>
-        <ellipse class="rotor-blur" cx="52" cy="18" rx="8.5" ry="2.4" fill="#f5efe0"/>
-        <ellipse class="rotor-blur" cx="35" cy="8"  rx="8.5" ry="2.4" fill="#f5efe0" transform="rotate(90 35 8)"/>
-        <ellipse class="rotor-blur" cx="35" cy="24" rx="8.5" ry="2.4" fill="#f5efe0" transform="rotate(90 35 24)"/>
-        <circle cx="18" cy="18" r="2.1" fill="#1a1a1a"/>
-        <circle cx="52" cy="18" r="2.1" fill="#1a1a1a"/>
-        <circle cx="35" cy="8"  r="2.1" fill="#1a1a1a"/>
-        <circle cx="35" cy="24" r="2.1" fill="#1a1a1a"/>
-        <rect x="29" y="14" width="12" height="9" rx="2.4" fill="#20261e"/>
-        <circle cx="35" cy="18.4" r="1.3" fill="#b8862f"/>
-        <circle cx="35" cy="24.5" r="1.6" fill="#12140f"/>
-        <circle cx="18" cy="18" r="1" fill="#ad4a2c"/>
-        <circle cx="52" cy="18" r="1" fill="#5b7a63"/>
-      </svg>
-    </div>
-  </div>
-</div>
-
-<main class="main">
-<div class="page-grid">
-<div class="content-col">
-
-  <div class="card reveal" id="about">
-    <div class="card-header open" onclick="toggleCard(this)">
-      <div class="card-title"><div class="card-icon">👤</div> About Me</div>
-      <span class="caret open">▼</span>
-    </div>
-    <div class="card-body open">
-      <div class="about-grid">
-        <div>
-          <p>I am an <strong>Assistant Professor of Precision Agriculture</strong> at Langston University, where my research leverages UAVs, advanced sensors, and artificial intelligence to design scalable phenotyping platforms.</p>
-          <p>With over 8 years of experience in phenotypic analysis, remote sensing, genomic selection, and multi-omic predictive breeding strategies, I bring expertise in advanced statistical analysis, R and Python programming, and quantitative genetics.</p>
-          <p>My commitment is to advance agricultural technology through innovative tools that accelerate crop genetic improvement and strengthen agricultural resilience.</p>
-        </div>
-        <div>
-          <p class="label-sm">Research Focus Areas</p>
-          <div class="research-chips">
-            <span class="chip">Precision Agriculture</span>
-            <span class="chip chip-orange">Remote Sensing</span>
-            <span class="chip">High-Throughput Phenotyping</span>
-            <span class="chip">Quantitative Genetics</span>
-            <span class="chip">Predictive Breeding</span>
-            <span class="chip chip-orange">Machine Learning / AI</span>
-            <span class="chip chip-orange">Hyperspectral Imaging</span>
-            <span class="chip">Genomic Selection</span>
-            <span class="chip">GWAS</span>
-            <span class="chip chip-orange">Crop Resilience Improvement</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════════════
-       LATEST ACTIVITY — LinkedIn + X live feed panels.
-       Full-width card, same width as every other section.
-       Each .feed-embed-slot is a drop-in target for a
-       third-party widget embed script (SociableKIT, Elfsight,
-       etc.) or X's native timeline embed.
-       ══════════════════════════════════════════════════════ -->
-  <div class="card reveal" id="edu-exp">
-    <div class="card-header open" onclick="toggleCard(this)">
-      <div class="card-title"><div class="card-icon">🎓</div> Education &amp; Experience</div>
-      <span class="caret open">▼</span>
-    </div>
-    <div class="card-body open">
-      <div class="tab-row">
-        <button class="tab-btn active" onclick="switchTab(this,'edu')">Education</button>
-        <button class="tab-btn" onclick="switchTab(this,'exp')">Professional Experience</button>
-      </div>
-      <div class="tab-panel active" id="tab-edu">
-        <div class="tl-item">
-          <div class="tl-date">Aug 2021–<br>Aug 2025</div>
-          <div class="tl-body">
-            <span class="tl-tag">Ph.D.</span>
-            <h3>Ph.D. in Plant Breeding</h3>
-            <h4>University of Florida, Gainesville, FL</h4>
-            <p><strong>Specialization:</strong> Phenomics &amp; Quantitative Genetics · <strong>Advisor:</strong> Dr. Ali Babar</p>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">Jan 2019–<br>May 2021</div>
-          <div class="tl-body">
-            <span class="tl-tag">M.S.</span>
-            <h3>M.S. in Horticultural Sciences</h3>
-            <h4>University of Florida, Gainesville, FL</h4>
-            <p><strong>Specialization:</strong> Phenotyping &amp; Plant Physiology · <strong>Advisor:</strong> Dr. Ute Albrecht</p>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">Apr 2013–<br>Dec 2017</div>
-          <div class="tl-body">
-            <span class="tl-tag">B.Sc.</span>
-            <h3>B.Sc. Agriculture</h3>
-            <h4>Agriculture and Forestry University, Chitwan, Nepal</h4>
-          </div>
-        </div>
-      </div>
-      <div class="tab-panel" id="tab-exp">
-        <div class="tl-item">
-          <div class="tl-date">Aug 2025–<br>Present</div>
-          <div class="tl-body">
-            <span class="tl-tag">Current</span>
-            <h3>Assistant Professor</h3>
-            <h4>Langston University – School of Agriculture &amp; Applied Sciences</h4>
-            <p><em>Biosystem Engineering &amp; Precision Agriculture</em></p>
-            <ul>
-              <li>Apply UAV-based &amp; proximal sensors, machine vision, and AI to advance phenotyping</li>
-              <li>Develop precision agriculture tools to optimize agricultural inputs</li>
-              <li>Lead research &amp; teaching integrating cutting-edge remote sensing technology</li>
-            </ul>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">Aug 2021–<br>Aug 2025</div>
-          <div class="tl-body">
-            <span class="tl-tag">Ph.D.</span>
-            <h3>Graduate Research Assistant</h3>
-            <h4>University of Florida – World Food Crop Breeding &amp; Genetics Lab</h4>
-            <p><em>PI: Dr. Ali Babar</em></p>
-            <ul>
-              <li>Enhanced genomic prediction models for complex agronomic traits</li>
-              <li>Designed &amp; executed wheat and oat breeding trials and selections</li>
-              <li>Operated UAV flights integrating hyperspectral sensors and genomic data</li>
-            </ul>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">Jan 2019–<br>Aug 2021</div>
-          <div class="tl-body">
-            <span class="tl-tag">M.S.</span>
-            <h3>Graduate Research Assistant</h3>
-            <h4>University of Florida – Plant Physiology Lab</h4>
-            <p><em>PI: Dr. Ute Albrecht</em></p>
-            <ul>
-              <li>Evaluated citrus rootstock breeding trials for horticultural attributes</li>
-              <li>Collaborated on precision agriculture projects using UAV &amp; machine learning</li>
-              <li>Conducted greenhouse research and molecular physiology experiments</li>
-            </ul>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">Mar–Jul<br>2018</div>
-          <div class="tl-body">
-            <span class="tl-tag">Analyst</span>
-            <h3>Agri-Market Analyst</h3>
-            <h4>Prime Minister Agriculture Modernization Project, Nepal</h4>
-            <p>Sweet Orange Super-zone, Sindhuli · Analyzed market data; published "Superzone Profile" booklet.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card reveal" id="publications">
-    <div class="card-header open" onclick="toggleCard(this)">
-      <div class="card-title"><div class="card-icon">📄</div> Publications</div>
-      <span class="caret open">▼</span>
-    </div>
-    <div class="card-body open">
-      <p style="font-size:.82rem;color:var(--muted);margin-bottom:1rem;"> </p>
-      <div class="pub-year-group">
-        <button class="pub-year-btn open" onclick="togglePubYear(this)"><span>2026</span><span class="yr-caret">▼</span></button>
-        <div class="pub-list open">
-          <div class="pub-item">
-            <h4><a href="https://doi.org/10.1016/j.plaphe.2026.100235" target="_blank">Deciphering the genetic basis of yield components in wheat by integrating hyperspectral-based phenomes</a></h4>
-            <p class="authors">Kunwar S., Babar MA., Ampatzidis Y., Khan N., et al.</p>
-            <p class="journal">Plant Phenomics 8(3), 100235 (2026)</p>
-          </div>
-          <div class="pub-item">
-            <h4><a href="https://doi.org/10.3389/fpls.2026.1795871" target="_blank">Genomic prediction for stem rust resistance in the southern United States elite oat (<em>Avena sativa</em>) germplasm</a></h4>
-            <p class="authors">Acharya JP., Khan N., Kunwar S., et al.</p>
-            <p class="journal">Frontiers in Plant Science 17, 1795871 (2026)</p>
-          </div>
-          <div class="pub-item">
-            <h4><a href="https://doi.org/10.1007/s00122-026-05283-w" target="_blank">Uncovering the genetic architecture of biomass yield and related traits in Southern US oat germplasm using genome-wide association study</a></h4>
-            <p class="authors">Adewale S., Babar MA., Khan N., Acharya JP., McBreen J., Raza I., Kunwar S., et al.</p>
-            <p class="journal">Theoretical and Applied Genetics 139(6), 168 (2026)</p>
-          </div>
-          <div class="pub-item">
-            <h4><a href="https://doi.org/10.3389/fpls.2026.1740337" target="_blank">Optimizing biomass partitioning in wheat using UAV-based hyperspectral phenomic and genomic prediction</a></h4>
-            <p class="authors">Kunwar S., Babar MA., Jarquin D., Ampatzidis Y., et al.</p>
-            <p class="journal">Frontiers in Plant Science 17, 1740337 (2026)</p>
-          </div>
-          <div class="pub-item">
-            <h4><a href="https://doi.org/10.1002/tpg2.70179" target="_blank">Effectiveness of low-density high-throughput marker platform and easy-to-measure traits for genomic prediction of biomass yield in oat (<em>Avena sativa</em> L.)</a></h4>
-            <p class="authors">Adewale S., Babar MA., Jarquin D., Khan N., Acharya JP., Kunwar S., et al.</p>
-            <p class="journal">The Plant Genome 19(1), e70179 (2026)</p>
-          </div>
-        </div>
-      </div>
-      <div class="pub-year-group">
-        <button class="pub-year-btn" onclick="togglePubYear(this)"><span>2025</span><span class="yr-caret">▼</span></button>
-        <div class="pub-list">
-          <div class="pub-item">
-            <h4><a href="https://doi.org/10.1002/tpg2.70052" target="_blank">Enhancing prediction accuracy of key biomass partitioning traits in wheat using multi-kernel genomic prediction models</a></h4>
-            <p class="authors">Kunwar S., Babar MA., Jarquin D., Ampatzidis Y., et al.</p>
-            <p class="journal">The Plant Genome 18(2), e70052 (2025)</p>
-          </div>
-          <div class="pub-item">
-            <h4><a href="https://doi.org/10.3390/agronomy15061315" target="_blank">Leveraging Multi-Omics Data with Machine Learning to Predict Grain Yield in Small vs. Big Plot Wheat Trials</a></h4>
-            <p class="authors">McBreen J., Babar MA., Jarquin D., Ampatzidis Y., Khan N., Kunwar S., et al.</p>
-            <p class="journal">Agronomy 15(6), 1315 (2025)</p>
-          </div>
-          <div class="pub-item">
-            <h4><a href="https://doi.org/10.1002/tpg2.20554" target="_blank">Enhancing genomic-based forward prediction accuracy in wheat by integrating UAV-derived hyperspectral and environmental data with machine learning under heat-stressed environments</a></h4>
-            <p class="authors">McBreen J., Babar MA., Jarquin D., Ampatzidis Y., Khan N., Kunwar S., et al.</p>
-            <p class="journal">The Plant Genome 18(1), e20554 (2025)</p>
-          </div>
-        </div>
-      </div>
-      <div class="pub-year-group">
-        <button class="pub-year-btn" onclick="togglePubYear(this)"><span>2023</span><span class="yr-caret">▼</span></button>
-        <div class="pub-list">
-          <div class="pub-item">
-            <h4><a href="https://doi.org/10.1016/j.scienta.2022.111635" target="_blank">Field performance of 'Valencia' orange trees on diploid and tetraploid rootstocks in HLB-endemic conditions</a></h4>
-            <p class="authors">Kunwar S., Meyering B., Grosser J., Gmitter F.G., Castle W.S., Albrecht U.</p>
-            <p class="journal">Scientia Horticulturae 309, 111635 (2023)</p>
-          </div>
-        </div>
-      </div>
-      <div class="pub-year-group">
-        <button class="pub-year-btn" onclick="togglePubYear(this)"><span>2022</span><span class="yr-caret">▼</span></button>
-        <div class="pub-list">
-          <div class="pub-item">
-            <h4><a href="https://doi.org/10.1007/s11119-021-09864-1" target="_blank">Determining leaf nutrient concentrations in citrus trees using UAV imagery and machine learning</a></h4>
-            <p class="authors">Costa L., Kunwar S., Ampatzidis Y., Albrecht U.</p>
-            <p class="journal">Precision Agriculture 23(3), 854–875 (2022)</p>
-          </div>
-        </div>
-      </div>
-      <div class="pub-year-group">
-        <button class="pub-year-btn" onclick="togglePubYear(this)"><span>2021</span><span class="yr-caret">▼</span></button>
-        <div class="pub-list">
-          <div class="pub-item">
-            <h4><a href="https://doi.org/10.3390/agriculture11050461" target="_blank">Crop diversification for improved weed management: A review</a></h4>
-            <p class="authors">Sharma G., Shrestha S., Kunwar S., Tseng TM.</p>
-            <p class="journal">Agriculture 11(5), 461 (2021)</p>
-          </div>
-          <div class="pub-item">
-            <h4><a href="https://journals.ashs.org/view/journals/hortsci/56/2/article-p244.xml" target="_blank">Field performance of 'Hamlin' orange trees grown on various rootstocks in huanglongbing-endemic conditions</a></h4>
-            <p class="authors">Kunwar S., Grosser J., Gmitter FG., Castle WS., Albrecht U.</p>
-            <p class="journal">HortScience 56(2), 244–253 (2021)</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card reveal" id="awards">
-    <div class="card-header open" onclick="toggleCard(this)">
-      <div class="card-title"><div class="card-icon">🏆</div> Awards &amp; Scholarships</div>
-      <span class="caret open">▼</span>
-    </div>
-    <div class="card-body open">
-      <div class="awards-toggle-row">
-        <p class="awards-summary"> </p>
-        <button class="btn-sm" id="awardsToggleBtn" onclick="toggleAllAwards()">Show All</button>
-      </div>
-      <div class="awards-grid" id="awardsGrid">
-        <div class="award-card"><div class="award-year">2024</div><h4>Gerald O. Mott Award</h4><p>Crop Science Society of America</p></div>
-        <div class="award-card"><div class="award-year">2024</div><h4>Bayer B4U Mentorship Program</h4><p>Selected for Bayer University Mentorship Program</p></div>
-        <div class="award-card"><div class="award-year">2023–25</div><h4>William C. &amp; Bertha M. Cornett Fellowship</h4><p>UF/IFAS College of Agricultural and Life Sciences</p></div>
-        <div class="award-card awards-hidden"><div class="award-year">2023–24</div><h4>NAPB Borlaug Scholarship</h4><p>National Association of Plant Breeders</p></div>
-        <div class="award-card awards-hidden"><div class="award-year">2024</div><h4>First Place – Oral Presentation</h4><p>8th Annual Plant Breeding Retreat, University of Florida</p></div>
-        <div class="award-card awards-hidden"><div class="award-year">2024</div><h4>First Place – Poster Competition</h4><p>8th Annual Plant Science Symposium, UF</p></div>
-        <div class="award-card awards-hidden"><div class="award-year">2024</div><h4>Dr. Elaine Turner Plant Breeding Scholarship</h4><p>University of Florida</p></div>
-        <div class="award-card awards-hidden"><div class="award-year">2024</div><h4>Plant Breeding Top-up Award</h4><p>University of Florida</p></div>
-        <div class="award-card awards-hidden"><div class="award-year">2023</div><h4>Travel Grant – CSSA</h4><p>Western Society of Crop Science, Hawaii</p></div>
-        <div class="award-card awards-hidden"><div class="award-year">2022</div><h4>Travel Scholarship</h4><p>Society of Organic Seed Professionals, West Virginia</p></div>
-        <div class="award-card awards-hidden"><div class="award-year">2022</div><h4>Student Speaker Award</h4><p>Plant Science Council Symposium, UF</p></div>
-        <div class="award-card awards-hidden"><div class="award-year">2021</div><h4>Second Place – Best Student Paper</h4><p>Florida State Horticultural Society</p></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card reveal" id="presentations">
-    <div class="card-header" onclick="toggleCard(this)">
-      <div class="card-title"><div class="card-icon">🎤</div> Scientific Presentations</div>
-      <span class="caret">▼</span>
-    </div>
-    <div class="card-body">
-      <div class="awards-toggle-row">
-        <p class="awards-summary"> Invited talks &amp; conference presentations </p>
-        <button class="btn-sm" id="presToggleBtn" onclick="toggleAllPres()">Show All</button>
-      </div>
-      <div class="pres-item"><h4>Deciphering the genomic regions influencing the hyperspectral-based phenome correlated with yield associated traits in wheat</h4><p class="venue">UF Plant Breeding Retreat 2025</p><p class="loc">📍 Daytona, FL</p></div>
-      <div class="pres-item"><h4>Enhancing wheat yield potential: integrating genomic and phenomic approaches for biomass partitioning optimization</h4><p class="venue">3rd International Wheat Congress 2024</p><p class="loc">📍 Perth, Australia</p></div>
-      <div class="pres-item"><h4>Integrating remote sensing with genomics to enhance agronomic trait prediction in wheat</h4><p class="venue">UF Plant Breeding Retreat 2024</p><p class="loc">📍 Daytona, FL</p></div>
-      <div class="pres-item"><h4>Integrating remote sensing data for phenomic and genomic prediction of agronomic traits in wheat</h4><p class="venue">UF Plant Science Symposium 2024</p><p class="loc">📍 Gainesville, FL</p></div>
-      <div class="pres-item pres-hidden"><h4>Optimizing genomic prediction models to predict HI, yield, and biomass partitioning traits in wheat</h4><p class="venue">LSU Plant Science Symposium 2023</p><p class="loc">📍 Baton Rouge, LA</p></div>
-      <div class="pres-item pres-hidden"><h4>Determining yield, harvest index, and biomass partitioning traits using UAV-based hyperspectral sensor and machine learning</h4><p class="venue">Western Crop Science Society (WCSSA) Annual Meeting 2023</p><p class="loc">📍 Honolulu, Hawaii</p></div>
-      <div class="pres-item pres-hidden"><h4>Potential use of UAV-based remote sensing tools for indirect assessment of harvest index and biomass partitioning traits</h4><p class="venue">AI Conference 2023</p><p class="loc">📍 Orlando, FL</p></div>
-      <div class="pres-item pres-hidden"><h4>Estimation of harvest index and biomass partitioning traits using UAV-based remote sensing and genomics</h4><p class="venue">Student Organic Seed Symposium 2022</p><p class="loc">📍 Morgantown, WV</p></div>
-      <div class="pres-item pres-hidden"><h4>Evaluating citrus rootstocks for high-density plantings in HLB-endemic conditions</h4><p class="venue">ASHS Annual Conference 2021</p><p class="loc">📍 Denver, CO</p></div>
-      <div class="pres-item pres-hidden"><h4>Field performances of 'Hamlin' orange trees on diploid and tetraploid rootstocks in HLB-endemic conditions</h4><p class="venue">Florida State Horticultural Society (FSHS) Annual Meeting 2020</p><p class="loc">📍 Florida</p></div>
-    </div>
-  </div>
-
-  <div class="card reveal" id="skills">
-    <div class="card-header" onclick="toggleCard(this)">
-      <div class="card-title"><div class="card-icon">⚙️</div> Technical Skills</div>
-      <span class="caret">▼</span>
-    </div>
-    <div class="card-body">
-      <div class="skills-two-col">
-        <div>
-          <div class="skill-group" style="margin-bottom:1.1rem;">
-            <h4>Programming &amp; Data Analysis</h4>
-            <div class="skill-tags">
-              <span class="stag hi">R</span><span class="stag hi">Python</span>
-              <span class="stag">Statistical Modeling</span><span class="stag">Genomic Analysis</span><span class="stag">GIS / QGIS</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <h4>Machine Learning &amp; AI</h4>
-            <div class="skill-tags">
-              <span class="stag or">Deep Learning</span><span class="stag or">Random Forest / XGBoost</span>
-              <span class="stag or">Multi-Kernel Models</span><span class="stag">RRBLUP / GBLUP</span><span class="stag">Bayesian Methods</span>
-            </div>
-          </div>
-        </div>
-        <div>
-          <div class="skill-group" style="margin-bottom:1.1rem;">
-            <h4>Remote Sensing &amp; UAV</h4>
-            <div class="skill-tags">
-              <span class="stag hi">UAV Operation (FAA Part 107)</span><span class="stag hi">Hyperspectral Imaging</span>
-              <span class="stag hi">Multispectral Sensors</span><span class="stag">Agisoft Metashape</span>
-              <span class="stag">Pix4D</span><span class="stag">QGIS</span><span class="stag">ENVI / Spectral Analysis</span>
-            </div>
-          </div>
-          <div class="skill-group">
-            <h4>Plant Science &amp; Breeding</h4>
-            <div class="skill-tags">
-              <span class="stag or">Quantitative Genetics</span><span class="stag or">GWAS</span>
-              <span class="stag">Genomic Selection</span><span class="stag">Field Trial Design</span>
-              <span class="stag">Phenotyping Pipelines</span><span class="stag">Molecular Markers</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card reveal" id="contact">
-    <div class="card-header open" onclick="toggleCard(this)">
-      <div class="card-title"><div class="card-icon">✉️</div> Contact</div>
-      <span class="caret open">▼</span>
-    </div>
-    <div class="card-body open">
-      <div class="contact-grid">
-        <div class="contact-card"><div class="contact-icon">📧</div><div><h4>Email</h4><p><a href="mailto:sudip.kunwar@langston.edu">sudip.kunwar@langston.edu</a></p></div></div>
-        <div class="contact-card"><div class="contact-icon">📱</div><div><h4>Phone</h4><p>(405) 466-3220</p></div></div>
-        <div class="contact-card"><div class="contact-icon">📍</div><div><h4>Office</h4><p>100 Success Ave., Holloway Bldg.<br>Langston, OK 73050</p></div></div>
-      </div>
-    </div>
-  </div>
-
-</div>
-<!-- ══════════════════════════════════════════════════════
-     PERSISTENT SOCIAL SIDEBAR — LinkedIn + X live feed panels.
-     Sticky alongside the entire content column, so it stays in
-     view as the person scrolls through About, Education,
-     Publications, etc. Each .feed-embed-slot is a drop-in
-     target for a third-party widget embed script (SociableKIT,
-     Elfsight, etc.) or X's native timeline embed.
-     ══════════════════════════════════════════════════════ -->
-<aside class="feed-sidebar reveal" id="feeds">
-
-  <!-- LinkedIn panel -->
-  <div class="feed-panel">
-    <div class="feed-panel-header">
-      <div class="feed-icon li">
-        <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.065 2.065 0 1 1 0-4.13 2.065 2.065 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45C23.2 24 24 23.23 24 22.27V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-      </div>
-      <div>
-        <h4>LinkedIn</h4>
-        <p>@skunwar3</p>
-      </div>
-      <a href="https://www.linkedin.com/in/skunwar3/" target="_blank" class="feed-follow-btn">+ Follow</a>
-    </div>
-    <div class="feed-embed-slot" id="linkedinFeedSlot" style="padding:0;">
-      <iframe
-        title="LinkedIn feed"
-        style="width:100%;height:100%;border:0;display:block;"
-        srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset='utf-8'&gt;&lt;style&gt;html,body{margin:0;padding:8px;font-family:Inter,Arial,sans-serif;box-sizing:border-box;}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class='sk-ww-linkedin-profile-post' data-embed-id='25696446'&gt;&lt;/div&gt;&lt;script src='https://widgets.sociablekit.com/linkedin-profile-posts/widget.js' defer&gt;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"
-      ></iframe>
-    </div>
-  </div>
-
-  <!-- X (Twitter) panel -->
-  <div class="feed-panel">
-    <div class="feed-panel-header">
-      <div class="feed-icon xf">
-        <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-      </div>
-      <div>
-        <h4>X (Twitter)</h4>
-        <p>@SudipKunwar</p>
-      </div>
-      <a href="https://twitter.com/SudipKunwar" target="_blank" class="feed-follow-btn">+ Follow</a>
-    </div>
-    <div class="feed-embed-slot" id="xFeedSlot" style="padding:0;">
-      <iframe
-        title="X feed"
-        style="width:100%;height:100%;border:0;display:block;"
-        srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset='utf-8'&gt;&lt;style&gt;html,body{margin:0;padding:8px;font-family:Inter,Arial,sans-serif;box-sizing:border-box;}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class='sk-ww-twitter-feed' data-embed-id='25696607'&gt;&lt;/div&gt;&lt;script src='https://widgets.sociablekit.com/twitter-feed/widget.js' defer&gt;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"
-      ></iframe>
-    </div>
-  </div>
-
-</aside>
-</div>
-
-</main>
-
-<footer>
-  <p>© 2026 Dr. Sudip Kunwar · Assistant Professor, Langston University</p>
-</footer>
-
-<!-- X feed now powered by SociableKIT (see iframe above) -->
-
-<script>
-  // ── NAV ──
-  document.getElementById('hbg').addEventListener('click', function() {
-    document.getElementById('navLinks').classList.toggle('open');
-  });
-  document.querySelectorAll('.nav-links a').forEach(a =>
-    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'))
-  );
-
-  // ── CARD / TAB / PUB / AWARD / PRES TOGGLES ──
-  function toggleCard(header) {
-    const body = header.nextElementSibling;
-    const caret = header.querySelector('.caret');
-    const isOpen = body.classList.contains('open');
-    body.classList.toggle('open', !isOpen);
-    header.classList.toggle('open', !isOpen);
-    caret.classList.toggle('open', !isOpen);
-  }
-  function switchTab(btn, id) {
-    btn.closest('.card-body').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    btn.closest('.card-body').querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    document.getElementById('tab-' + id).classList.add('active');
-  }
-  function togglePubYear(btn) {
-    const list = btn.nextElementSibling;
-    btn.classList.toggle('open', !btn.classList.contains('open'));
-    list.classList.toggle('open', !list.classList.contains('open'));
-  }
-  let awardsOpen = false;
-  function toggleAllAwards() {
-    awardsOpen = !awardsOpen;
-    document.querySelectorAll('.awards-hidden').forEach(el => el.classList.toggle('open', awardsOpen));
-    document.getElementById('awardsToggleBtn').textContent = awardsOpen ? 'Show Less' : 'Show All';
-  }
-  let presOpen = false;
-  function toggleAllPres() {
-    presOpen = !presOpen;
-    document.querySelectorAll('.pres-hidden').forEach(el => el.classList.toggle('open', presOpen));
-    document.getElementById('presToggleBtn').textContent = presOpen ? 'Show Less' : 'Show All';
-  }
-
-  // ── HERO SLIDESHOW ──
-  const HERO_IMAGES = [
-    { src: './assets/images/background1.jpg', alt: 'UAV aerial field survey' },
-    { src: './assets/images/background2.jpg', alt: 'Drone in flight over crop field' },
-    { src: './assets/images/background3.jpg', alt: 'Hyperspectral imaging of wheat' },
-    { src: './assets/images/background4.jpg', alt: 'Field phenotyping trial' },
-    { src: './assets/images/background5.jpg', alt: 'Precision agriculture research' },
-    { src: './assets/images/background6.jpg', alt: 'Conference with Students' },
-    { src: './assets/images/background7.jpg', alt: 'Extension Activities' },
-    { src: './assets/images/background8.jpg', alt: 'Panel Discussion' },
-    { src: './assets/images/background9.jpg', alt: 'Multispectral drones' }
-  ];
-
-  (function () {
-    const wrap = document.getElementById('heroSlideshow');
-    const dotsWrap = document.getElementById('slideshowDots');
-
-    HERO_IMAGES.forEach((item, i) => {
-      const slide = document.createElement('div');
-      slide.className = 'hero-aerial-slide' + (i === 0 ? ' active' : '');
-      const img = document.createElement('img');
-      img.src = item.src;
-      img.alt = item.alt || '';
-      img.loading = i === 0 ? 'eager' : 'lazy';
-      slide.appendChild(img);
-      wrap.appendChild(slide);
-
-      const dot = document.createElement('span');
-      dot.className = 'slideshow-dot' + (i === 0 ? ' active' : '');
-      dot.dataset.index = i;
-      dotsWrap.appendChild(dot);
-    });
-
-    const slides   = document.querySelectorAll('.hero-aerial-slide');
-    const dots     = document.querySelectorAll('.slideshow-dot');
-    let   current  = 0;
-
-    if (slides.length <= 1) { dotsWrap.style.display = 'none'; return; }
-    let   timer    = null;
-    const AUTO_MS  = 3000;
-    const PAUSE_MS = 8000;
-
-    function goTo(index) {
-      slides[current].classList.remove('active');
-      dots[current].classList.remove('active');
-      current = ((index % slides.length) + slides.length) % slides.length;
-      slides[current].classList.add('active');
-      dots[current].classList.add('active');
-    }
-
-    function startAuto(delay) {
-      clearInterval(timer);
-      timer = setInterval(() => goTo(current + 1), delay || AUTO_MS);
-    }
-
-    dots.forEach(dot => {
-      dot.addEventListener('click', function () {
-        goTo(parseInt(this.dataset.index, 10));
-        startAuto(PAUSE_MS);
-      });
-    });
-
-    wrap.addEventListener('mouseenter', () => clearInterval(timer));
-    wrap.addEventListener('mouseleave', () => startAuto());
-
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!mq.matches) startAuto();
-    mq.addEventListener('change', e => {
-      if (e.matches) { clearInterval(timer); goTo(0); }
-      else startAuto();
-    });
-  })();
-
-  // ── SCROLL REVEAL ──
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); } });
-  }, { threshold: 0.06 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // ── SMOOTH ANCHOR SCROLL ──
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', function (e) {
-      const t = document.querySelector(this.getAttribute('href'));
-      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    });
-  });
-</script>
-
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sudip Kunwar, Ph.D. | Precision Agriculture, Langston University</title>
+<meta name="description" content="Assistant Professor of Biosystem Engineering and Precision Agriculture at Langston University. Research on UAV remote sensing, AI-driven phenotyping, and genomic prediction."><meta name="theme-color" content="#0b1912">
+<link rel="canonical" href="https://kunwarsudip.com.np/"><link rel="icon" href="./assets/images/web/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="Sudip Kunwar, Ph.D. | Precision Agriculture"><meta property="og:description" content="Assistant Professor of Biosystem Engineering and Precision Agriculture at Langston University. Research on UAV remote sensing, AI-driven phenotyping, and genomic prediction."><meta property="og:image" content="https://kunwarsudip.com.np/assets/images/web/og.jpg"><meta property="og:url" content="https://kunwarsudip.com.np/"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sudip Kunwar","honorificSuffix":"Ph.D.","jobTitle":"Assistant Professor of Precision Agriculture","worksFor":{"@type":"CollegeOrUniversity","name":"Langston University"},"url":"https://kunwarsudip.com.np","sameAs":["https://github.com/skunwar3","https://scholar.google.com/citations?user=iSagvUEAAAAJ&hl=en","https://www.linkedin.com/in/skunwar3/","https://twitter.com/SudipKunwar"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="./assets/images/web/hero.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>:root{--g9:#0b1912;--ink:#16241c;--ink2:#46544b;--paper:#f6f5ef;--rule:#d8d5c5;--brass:#876220;--gold:#d6ae58;--sand:#efe9d8;--serif:'Newsreader',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{font:400 1.0625rem/1.65 var(--serif);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--brass);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.nav.scrolled,.nav.open{background:rgba(11,25,18,.94);backdrop-filter:blur(12px);border-color:rgba(214,174,88,.25)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:4rem}
+.brand{font:500 1.25rem var(--serif);color:var(--sand)}.brand:hover{text-decoration:none;color:#fff}
+.links{display:flex;gap:1.35rem;list-style:none;padding:0}
+.links a{font:500 .8125rem var(--sans);color:rgba(239,233,216,.75);padding:.4rem 0;border-bottom:1px solid transparent}
+.links a:hover,.links a.active{color:#fff;border-color:var(--gold);text-decoration:none}
+.burger{display:none;background:none;border:0;padding:.5rem;cursor:pointer}
+.burger span{display:block;width:22px;height:1.5px;background:var(--sand);margin:6px 0}
+@media(max-width:980px){.burger{display:block}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(11,25,18,.98);padding:.5rem clamp(1.25rem,4vw,2.5rem) 1.2rem}.links.open{display:flex}.links a{display:block;padding:.7rem 0;font-size:.95rem}}
+/* hero */
+.hero{position:relative;min-height:min(94vh,900px);background:var(--g9);color:var(--sand);display:flex;flex-direction:column;overflow:hidden}
+.hero-img{position:absolute;inset:0 0 0 30%;background:url(./assets/images/web/hero.jpg) 60% center/cover}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--g9) 0,rgba(11,25,18,.72) 30%,rgba(11,25,18,.08) 72%),linear-gradient(0deg,var(--g9) 0,transparent 38%)}
+.hero .wrap{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-top:7rem;padding-bottom:2.2rem;width:100%}
+.hero h1{font:500 clamp(2.9rem,7.2vw,5.5rem)/1.02 var(--serif);letter-spacing:-.02em;color:#fff;text-wrap:balance}
+.role{margin-top:1.5rem;font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.35;max-width:32ch;color:#fff}
+.tag{margin-top:1rem;max-width:42ch;color:rgba(239,233,216,.74)}
+.cta{margin-top:2rem;display:flex;gap:1.7rem;align-items:center;flex-wrap:wrap;font:500 .9rem var(--sans)}
+.btn{display:inline-block;background:var(--gold);color:#1a1405;padding:.8rem 1.4rem;border-radius:2px;font:500 .9rem var(--sans);transition:background .2s}
+.btn:hover{background:#e6c06f;text-decoration:none}.btn.dark{background:var(--g9);color:var(--sand);margin-top:2.5rem}.btn.dark:hover{background:#1c3a2a}
+.lnk{color:var(--sand);border-bottom:1px solid rgba(214,174,88,.6);padding-bottom:2px}.lnk:hover{text-decoration:none;border-color:var(--gold)}
+.metrics{margin-top:3.5rem;padding-top:1.3rem;border-top:1px solid rgba(239,233,216,.2);display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.m{display:flex;gap:2.4rem;flex-wrap:wrap}.m a{display:flex;align-items:baseline;gap:.55rem;color:var(--sand)}.m a:hover{text-decoration:none;color:#fff}
+.m b{font:500 1.6rem var(--serif);color:var(--gold)}.m span{font:400 .8125rem var(--sans);color:rgba(239,233,216,.65)}
+.soc{display:flex;gap:.3rem}.soc a{width:36px;height:36px;display:grid;place-items:center;color:rgba(239,233,216,.75);border-radius:50%}.soc a:hover{color:var(--gold);text-decoration:none}
+@media(max-width:820px){.hero-img{inset:0}.hero-img::after{background:linear-gradient(0deg,var(--g9) 8%,rgba(11,25,18,.78) 60%,rgba(11,25,18,.5))}}
+/* blocks */
+.block{border-top:1px solid var(--rule);padding:clamp(3.5rem,8vw,6.5rem) 0}.hero+.block{border-top:0}
+.grid{display:grid;grid-template-columns:210px minmax(0,1fr);gap:clamp(1.5rem,5vw,4.5rem)}
+.block h2{font:500 1.55rem/1.2 var(--serif);position:sticky;top:6rem;align-self:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.block h2{position:static}}
+.sub{font:600 .8125rem var(--sans);color:var(--brass);margin:2.6rem 0 .8rem}.sub:first-child{margin-top:0}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:3rem;align-items:start}
+.prose p{font-size:1.22rem;line-height:1.7;max-width:60ch;margin-bottom:1.1rem;color:var(--ink)}
+.portrait{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;outline:1px solid var(--rule);outline-offset:8px}
+.focus{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:3rem}
+.focus h3{font:600 .8125rem var(--sans);color:var(--brass);margin-bottom:.7rem}
+.focus ul{list-style:none;padding:0}.focus li{padding:.5rem 0;border-top:1px solid var(--rule)}
+@media(max-width:700px){.about{grid-template-columns:1fr}.portrait{max-width:240px;order:-1}.focus{grid-template-columns:1fr;gap:1.8rem}}
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:1.1rem}
+.gallery figure{--h:260px}.gallery .r1{--h:380px}.gallery .r3{--h:280px}
+.gallery img{width:100%;height:var(--h);object-fit:cover;background:var(--rule)}
+.gallery figcaption{font:400 .8125rem var(--sans);color:var(--ink2);margin-top:.5rem}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}
+@media(max-width:700px){.gallery{grid-template-columns:1fr 1fr}.gallery figure{grid-column:span 2;--h:240px}.gallery .r2{grid-column:span 1;--h:160px}}
+/* rows */
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:1.5rem;padding:1.4rem 0;border-top:1px solid var(--rule)}
+.row.slim{padding:1.1rem 0;grid-template-columns:150px minmax(0,1fr)}
+.when{font:400 .875rem/1.5 var(--sans);color:var(--ink2);padding-top:.2rem}
+.row h4{font:500 1.2rem/1.35 var(--serif)}.org{font:400 .9375rem var(--sans);color:var(--ink2);margin-top:.15rem}
+.row p,.row li{font:400 .9375rem/1.6 var(--sans);color:var(--ink2)}.row p:not(.org){margin-top:.4rem}
+.row ul{margin:.6rem 0 0 1.1rem}.row li{margin-bottom:.25rem}.row strong{color:var(--ink);font-weight:500}
+@media(max-width:600px){.row,.row.slim{grid-template-columns:1fr;gap:.2rem}}
+/* publications */
+.lede{font:400 .9375rem var(--sans);color:var(--ink2);margin-bottom:.5rem}
+.yr{font:500 1.4rem var(--serif);margin:2.4rem 0 .6rem}.lede+.yr{margin-top:1.4rem}
+.pub{padding:1.15rem 0;border-top:1px solid var(--rule)}
+.pub .t{font:500 1.15rem/1.4 var(--serif);color:var(--ink);background:linear-gradient(var(--brass),var(--brass)) 0 100%/0 1px no-repeat;transition:background-size .3s}
+.pub .t:hover{background-size:100% 1px;text-decoration:none}
+.authors{font:400 .875rem var(--sans);color:var(--ink2);margin-top:.45rem}.authors strong{color:var(--ink);font-weight:600}
+.venue{font:italic 400 1rem var(--serif);color:var(--brass);margin-top:.1rem}
+/* details */
+details{border-top:1px solid var(--rule)}details>summary{list-style:none;cursor:pointer;padding:1.1rem 0;font:500 .9rem var(--sans);color:var(--brass)}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:.6rem}details[open]>summary::after{content:"\2212"}
+details[open]>summary{border-bottom:1px solid var(--rule)}
+/* feeds */
+.feeds{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.feed-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.8rem}.feed-h h3{font:500 1.2rem var(--serif)}.feed-h a{font:500 .8125rem var(--sans)}
+.feed-box{height:540px;border:1px solid var(--rule);background:#fff;overflow:hidden}.feed-box iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:820px){.feeds{grid-template-columns:1fr}.feed-box{height:460px}}
+/* contact */
+.mail{display:inline-block;font:500 clamp(1.5rem,4vw,2.5rem)/1.2 var(--serif);color:var(--ink);border-bottom:1px solid var(--gold);padding-bottom:.2rem;word-break:break-word}.mail:hover{text-decoration:none;color:var(--brass)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;margin-top:2.4rem;max-width:640px}
+.contact dt{font:600 .8125rem var(--sans);color:var(--brass);margin-bottom:.3rem}.contact dd{margin:0;line-height:1.5}
+footer{background:var(--g9);color:rgba(239,233,216,.7);padding:2rem 0;font:400 .8125rem var(--sans)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<header class="nav" id="nav"><div class="wrap"><a class="brand" href="#top">Sudip Kunwar</a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+<ul class="links" id="links"><li><a href="#about">About</a></li><li><a href="#field">Field work</a></li><li><a href="#experience">Experience</a></li><li><a href="#publications">Publications</a></li><li><a href="#awards">Awards</a></li><li><a href="#talks">Talks</a></li><li><a href="#skills">Skills</a></li><li><a href="#updates">Updates</a></li><li><a href="#contact">Contact</a></li></ul></div></header>
+<main id="top"><section class="hero"><div class="hero-img" role="img" aria-label="UAV flying over a wheat trial"></div>
+<div class="wrap"><h1>Sudip Kunwar, Ph.D.</h1>
+<p class="role">Assistant Professor of Biosystem Engineering and Precision Agriculture, Langston University</p>
+<p class="tag">Advancing sustainable farming through UAV remote sensing, AI-driven phenotyping, and genomic prediction.</p>
+<div class="cta"><a class="btn" href="./assets/documents/Sudip_Kunwar_CV.pdf" download>Download CV</a><a class="lnk" href="#publications">Research</a><a class="lnk" href="#contact">Contact</a></div>
+<div class="metrics"><div class="m"><a href="https://scholar.google.com/citations?user=iSagvUEAAAAJ&hl=en" target="_blank" rel="noopener"><b>450+</b><span>citations</span></a><a href="https://scholar.google.com/citations?user=iSagvUEAAAAJ&hl=en" target="_blank" rel="noopener"><b>7</b><span>h-index</span></a><a href="https://scholar.google.com/citations?user=iSagvUEAAAAJ&hl=en" target="_blank" rel="noopener"><b>15+</b><span>publications</span></a></div><div class="soc"><a href="https://github.com/skunwar3" aria-label="GitHub" target="_blank" rel="noopener"><svg fill="currentColor" height="17" viewbox="0 0 24 24" width="17"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.72-4.03-1.42-4.03-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.19.7.8.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"></path></svg></a><a href="https://scholar.google.com/citations?user=iSagvUEAAAAJ&hl=en" aria-label="Google Scholar" target="_blank" rel="noopener"><svg fill="currentColor" height="17" viewbox="0 0 24 24" width="17"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.16 4.44L24 9.5z"></path></svg></a><a href="https://www.researchgate.net/profile/Sudip-Kunwar-2" aria-label="ResearchGate" target="_blank" rel="noopener"><svg fill="currentColor" height="17" viewbox="0 0 24 24" width="17"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.121 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .077.53h-.005a3.334 3.334 0 0 0 .113.438c.245.743.65 1.303 1.214 1.68.565.376 1.256.564 2.075.564.8 0 1.536-.213 2.105-.603.57-.39.94-.916 1.175-1.65.076-.235.135-.558.177-.897a10.93 10.93 0 0 0 .043-1.118v-.645c0-.431-.014-.792-.043-1.118-.042-.34-.1-.663-.177-.898-.234-.735-.604-1.26-1.174-1.65-.57-.39-1.306-.602-2.106-.602z"></path></svg></a><a href="https://www.linkedin.com/in/skunwar3/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg fill="currentColor" height="17" viewbox="0 0 24 24" width="17"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.065 2.065 0 1 1 0-4.13 2.065 2.065 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45C23.2 24 24 23.23 24 22.27V1.73C24 .77 23.2 0 22.22 0z"></path></svg></a><a href="https://twitter.com/SudipKunwar" aria-label="Twitter/X" target="_blank" rel="noopener"><svg fill="currentColor" height="17" viewbox="0 0 24 24" width="17"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a></div></div></div></section>
+<section class="block" id="about"><div class="wrap grid"><h2>About</h2><div class="body"><div class="about"><div class="prose"><p>I am an <strong>Assistant Professor of Precision Agriculture</strong> at Langston University, where my research leverages UAVs, advanced sensors, and artificial intelligence to design scalable phenotyping platforms.</p><p>With over 8 years of experience in phenotypic analysis, remote sensing, genomic selection, and multi-omic predictive breeding strategies, I bring expertise in advanced statistical analysis, R and Python programming, and quantitative genetics.</p><p>My commitment is to advance agricultural technology through innovative tools that accelerate crop genetic improvement and strengthen agricultural resilience.</p></div><img class="portrait" src="./assets/images/web/portrait.jpg" alt="Portrait of Dr. Sudip Kunwar" width="720" height="960" loading="lazy"></div><div class="focus"><div><h3>Sensing and AI</h3><ul><li>Precision agriculture</li><li>Remote sensing</li><li>Hyperspectral imaging</li><li>High-throughput phenotyping</li><li>Machine learning / AI</li></ul></div><div><h3>Genetics and breeding</h3><ul><li>Quantitative genetics</li><li>Genomic selection</li><li>Predictive breeding</li><li>GWAS</li><li>Crop resilience improvement</li></ul></div></div></div></div></section><section class="block" id="field"><div class="wrap grid"><h2>Field work</h2><div class="body"><div class="gallery"><figure class="s7 r1"><img src="./assets/images/web/plots.jpg" alt="Wheat breeding trial plots" width="1170" height="647" loading="lazy"><figcaption>Wheat breeding trial plots</figcaption></figure><figure class="s5 r1"><img src="./assets/images/web/sunset.jpg" alt="In the field at sunset" width="1000" height="1000" loading="lazy"><figcaption>In the field at sunset</figcaption></figure><figure class="s4 r2"><img src="./assets/images/web/multispectral.jpg" alt="Multispectral drone in flight" width="1200" height="720" loading="lazy"><figcaption>Multispectral drone in flight</figcaption></figure><figure class="s4 r2"><img src="./assets/images/web/demo.jpg" alt="Field demonstration with students and visitors" width="1200" height="706" loading="lazy"><figcaption>Field demonstration with students and visitors</figcaption></figure><figure class="s4 r2"><img src="./assets/images/web/extension.jpg" alt="Extension activities" width="1200" height="900" loading="lazy"><figcaption>Extension activities</figcaption></figure><figure class="s6 r3"><img src="./assets/images/web/panel.jpg" alt="Panel on precision agriculture and AI" width="1200" height="675" loading="lazy"><figcaption>Panel on precision agriculture and AI</figcaption></figure><figure class="s6 r3"><img src="./assets/images/web/drone-demo.jpg" alt="Drone demonstration in the field" width="1200" height="675" loading="lazy"><figcaption>Drone demonstration in the field</figcaption></figure></div></div></div></section><section class="block" id="experience"><div class="wrap grid"><h2>Experience and education</h2><div class="body"><h3 class="sub">Experience</h3><div class="row"><div class="when">Aug 2025 – Present</div><div><h4>Assistant Professor</h4><p class="org">Langston University – School of Agriculture & Applied Sciences</p><p><em>Biosystem Engineering &amp; Precision Agriculture</em></p><ul>
+<li>Apply UAV-based &amp; proximal sensors, machine vision, and AI to advance phenotyping</li>
+<li>Develop precision agriculture tools to optimize agricultural inputs</li>
+<li>Lead research &amp; teaching integrating cutting-edge remote sensing technology</li>
+</ul></div></div><div class="row"><div class="when">Aug 2021 – Aug 2025</div><div><h4>Graduate Research Assistant</h4><p class="org">University of Florida – World Food Crop Breeding & Genetics Lab</p><p><em>PI: Dr. Ali Babar</em></p><ul>
+<li>Enhanced genomic prediction models for complex agronomic traits</li>
+<li>Designed &amp; executed wheat and oat breeding trials and selections</li>
+<li>Operated UAV flights integrating hyperspectral sensors and genomic data</li>
+</ul></div></div><div class="row"><div class="when">Jan 2019 – Aug 2021</div><div><h4>Graduate Research Assistant</h4><p class="org">University of Florida – Plant Physiology Lab</p><p><em>PI: Dr. Ute Albrecht</em></p><ul>
+<li>Evaluated citrus rootstock breeding trials for horticultural attributes</li>
+<li>Collaborated on precision agriculture projects using UAV &amp; machine learning</li>
+<li>Conducted greenhouse research and molecular physiology experiments</li>
+</ul></div></div><div class="row"><div class="when">Mar – Jul 2018</div><div><h4>Agri-Market Analyst</h4><p class="org">Prime Minister Agriculture Modernization Project, Nepal</p><p>Sweet Orange Super-zone, Sindhuli · Analyzed market data; published "Superzone Profile" booklet.</p></div></div><h3 class="sub">Education</h3><div class="row"><div class="when">Aug 2021 – Aug 2025</div><div><h4>Ph.D. in Plant Breeding</h4><p class="org">University of Florida, Gainesville, FL</p><p><strong>Specialization:</strong> Phenomics &amp; Quantitative Genetics · <strong>Advisor:</strong> Dr. Ali Babar</p></div></div><div class="row"><div class="when">Jan 2019 – May 2021</div><div><h4>M.S. in Horticultural Sciences</h4><p class="org">University of Florida, Gainesville, FL</p><p><strong>Specialization:</strong> Phenotyping &amp; Plant Physiology · <strong>Advisor:</strong> Dr. Ute Albrecht</p></div></div><div class="row"><div class="when">Apr 2013 – Dec 2017</div><div><h4>B.Sc. Agriculture</h4><p class="org">Agriculture and Forestry University, Chitwan, Nepal</p></div></div></div></div></section><section class="block" id="publications"><div class="wrap grid"><h2>Publications</h2><div class="body"><p class="lede">12 peer-reviewed articles. <a href="https://scholar.google.com/citations?user=iSagvUEAAAAJ&hl=en" target="_blank" rel="noopener">Full list on Google Scholar</a></p><h3 class="yr">2026</h3><article class="pub"><a class="t" href="https://doi.org/10.1016/j.plaphe.2026.100235" target="_blank" rel="noopener">Deciphering the genetic basis of yield components in wheat by integrating hyperspectral-based phenomes</a><p class="authors"><strong>Kunwar S.</strong>, Babar MA., Ampatzidis Y., Khan N., et al.</p><p class="venue">Plant Phenomics 8(3), 100235 (2026)</p></article><article class="pub"><a class="t" href="https://doi.org/10.3389/fpls.2026.1795871" target="_blank" rel="noopener">Genomic prediction for stem rust resistance in the southern United States elite oat (<em>Avena sativa</em>) germplasm</a><p class="authors">Acharya JP., Khan N., <strong>Kunwar S.</strong>, et al.</p><p class="venue">Frontiers in Plant Science 17, 1795871 (2026)</p></article><article class="pub"><a class="t" href="https://doi.org/10.1007/s00122-026-05283-w" target="_blank" rel="noopener">Uncovering the genetic architecture of biomass yield and related traits in Southern US oat germplasm using genome-wide association study</a><p class="authors">Adewale S., Babar MA., Khan N., Acharya JP., McBreen J., Raza I., <strong>Kunwar S.</strong>, et al.</p><p class="venue">Theoretical and Applied Genetics 139(6), 168 (2026)</p></article><article class="pub"><a class="t" href="https://doi.org/10.3389/fpls.2026.1740337" target="_blank" rel="noopener">Optimizing biomass partitioning in wheat using UAV-based hyperspectral phenomic and genomic prediction</a><p class="authors"><strong>Kunwar S.</strong>, Babar MA., Jarquin D., Ampatzidis Y., et al.</p><p class="venue">Frontiers in Plant Science 17, 1740337 (2026)</p></article><article class="pub"><a class="t" href="https://doi.org/10.1002/tpg2.70179" target="_blank" rel="noopener">Effectiveness of low-density high-throughput marker platform and easy-to-measure traits for genomic prediction of biomass yield in oat (<em>Avena sativa</em> L.)</a><p class="authors">Adewale S., Babar MA., Jarquin D., Khan N., Acharya JP., <strong>Kunwar S.</strong>, et al.</p><p class="venue">The Plant Genome 19(1), e70179 (2026)</p></article><h3 class="yr">2025</h3><article class="pub"><a class="t" href="https://doi.org/10.1002/tpg2.70052" target="_blank" rel="noopener">Enhancing prediction accuracy of key biomass partitioning traits in wheat using multi-kernel genomic prediction models</a><p class="authors"><strong>Kunwar S.</strong>, Babar MA., Jarquin D., Ampatzidis Y., et al.</p><p class="venue">The Plant Genome 18(2), e70052 (2025)</p></article><article class="pub"><a class="t" href="https://doi.org/10.3390/agronomy15061315" target="_blank" rel="noopener">Leveraging Multi-Omics Data with Machine Learning to Predict Grain Yield in Small vs. Big Plot Wheat Trials</a><p class="authors">McBreen J., Babar MA., Jarquin D., Ampatzidis Y., Khan N., <strong>Kunwar S.</strong>, et al.</p><p class="venue">Agronomy 15(6), 1315 (2025)</p></article><article class="pub"><a class="t" href="https://doi.org/10.1002/tpg2.20554" target="_blank" rel="noopener">Enhancing genomic-based forward prediction accuracy in wheat by integrating UAV-derived hyperspectral and environmental data with machine learning under heat-stressed environments</a><p class="authors">McBreen J., Babar MA., Jarquin D., Ampatzidis Y., Khan N., <strong>Kunwar S.</strong>, et al.</p><p class="venue">The Plant Genome 18(1), e20554 (2025)</p></article><details><summary>Earlier publications, 2021–2023</summary><h3 class="yr">2023</h3><article class="pub"><a class="t" href="https://doi.org/10.1016/j.scienta.2022.111635" target="_blank" rel="noopener">Field performance of 'Valencia' orange trees on diploid and tetraploid rootstocks in HLB-endemic conditions</a><p class="authors"><strong>Kunwar S.</strong>, Meyering B., Grosser J., Gmitter F.G., Castle W.S., Albrecht U.</p><p class="venue">Scientia Horticulturae 309, 111635 (2023)</p></article><h3 class="yr">2022</h3><article class="pub"><a class="t" href="https://doi.org/10.1007/s11119-021-09864-1" target="_blank" rel="noopener">Determining leaf nutrient concentrations in citrus trees using UAV imagery and machine learning</a><p class="authors">Costa L., <strong>Kunwar S.</strong>, Ampatzidis Y., Albrecht U.</p><p class="venue">Precision Agriculture 23(3), 854–875 (2022)</p></article><h3 class="yr">2021</h3><article class="pub"><a class="t" href="https://doi.org/10.3390/agriculture11050461" target="_blank" rel="noopener">Crop diversification for improved weed management: A review</a><p class="authors">Sharma G., Shrestha S., <strong>Kunwar S.</strong>, Tseng TM.</p><p class="venue">Agriculture 11(5), 461 (2021)</p></article><article class="pub"><a class="t" href="https://journals.ashs.org/view/journals/hortsci/56/2/article-p244.xml" target="_blank" rel="noopener">Field performance of 'Hamlin' orange trees grown on various rootstocks in huanglongbing-endemic conditions</a><p class="authors"><strong>Kunwar S.</strong>, Grosser J., Gmitter FG., Castle WS., Albrecht U.</p><p class="venue">HortScience 56(2), 244–253 (2021)</p></article></details></div></div></section><section class="block" id="awards"><div class="wrap grid"><h2>Awards and scholarships</h2><div class="body"><div class="row slim"><div class="when">2024</div><div><h4>Gerald O. Mott Award</h4><p class="org">Crop Science Society of America</p></div></div><div class="row slim"><div class="when">2024</div><div><h4>Bayer B4U Mentorship Program</h4><p class="org">Selected for Bayer University Mentorship Program</p></div></div><div class="row slim"><div class="when">2023–25</div><div><h4>William C. & Bertha M. Cornett Fellowship</h4><p class="org">UF/IFAS College of Agricultural and Life Sciences</p></div></div><details><summary>Show 9 more awards</summary><div class="row slim"><div class="when">2023–24</div><div><h4>NAPB Borlaug Scholarship</h4><p class="org">National Association of Plant Breeders</p></div></div><div class="row slim"><div class="when">2024</div><div><h4>First Place – Oral Presentation</h4><p class="org">8th Annual Plant Breeding Retreat, University of Florida</p></div></div><div class="row slim"><div class="when">2024</div><div><h4>First Place – Poster Competition</h4><p class="org">8th Annual Plant Science Symposium, UF</p></div></div><div class="row slim"><div class="when">2024</div><div><h4>Dr. Elaine Turner Plant Breeding Scholarship</h4><p class="org">University of Florida</p></div></div><div class="row slim"><div class="when">2024</div><div><h4>Plant Breeding Top-up Award</h4><p class="org">University of Florida</p></div></div><div class="row slim"><div class="when">2023</div><div><h4>Travel Grant – CSSA</h4><p class="org">Western Society of Crop Science, Hawaii</p></div></div><div class="row slim"><div class="when">2022</div><div><h4>Travel Scholarship</h4><p class="org">Society of Organic Seed Professionals, West Virginia</p></div></div><div class="row slim"><div class="when">2022</div><div><h4>Student Speaker Award</h4><p class="org">Plant Science Council Symposium, UF</p></div></div><div class="row slim"><div class="when">2021</div><div><h4>Second Place – Best Student Paper</h4><p class="org">Florida State Horticultural Society</p></div></div></details></div></div></section><section class="block" id="talks"><div class="wrap grid"><h2>Scientific presentations</h2><div class="body"><div class="row slim"><div class="when">2025</div><div><h4>Deciphering the genomic regions influencing the hyperspectral-based phenome correlated with yield associated traits in wheat</h4><p class="org">UF Plant Breeding Retreat, Daytona, FL</p></div></div><div class="row slim"><div class="when">2024</div><div><h4>Enhancing wheat yield potential: integrating genomic and phenomic approaches for biomass partitioning optimization</h4><p class="org">3rd International Wheat Congress, Perth, Australia</p></div></div><div class="row slim"><div class="when">2024</div><div><h4>Integrating remote sensing with genomics to enhance agronomic trait prediction in wheat</h4><p class="org">UF Plant Breeding Retreat, Daytona, FL</p></div></div><div class="row slim"><div class="when">2024</div><div><h4>Integrating remote sensing data for phenomic and genomic prediction of agronomic traits in wheat</h4><p class="org">UF Plant Science Symposium, Gainesville, FL</p></div></div><details><summary>Show 6 earlier presentations</summary><div class="row slim"><div class="when">2023</div><div><h4>Optimizing genomic prediction models to predict HI, yield, and biomass partitioning traits in wheat</h4><p class="org">LSU Plant Science Symposium, Baton Rouge, LA</p></div></div><div class="row slim"><div class="when">2023</div><div><h4>Determining yield, harvest index, and biomass partitioning traits using UAV-based hyperspectral sensor and machine learning</h4><p class="org">Western Crop Science Society (WCSSA) Annual Meeting, Honolulu, Hawaii</p></div></div><div class="row slim"><div class="when">2023</div><div><h4>Potential use of UAV-based remote sensing tools for indirect assessment of harvest index and biomass partitioning traits</h4><p class="org">AI Conference, Orlando, FL</p></div></div><div class="row slim"><div class="when">2022</div><div><h4>Estimation of harvest index and biomass partitioning traits using UAV-based remote sensing and genomics</h4><p class="org">Student Organic Seed Symposium, Morgantown, WV</p></div></div><div class="row slim"><div class="when">2021</div><div><h4>Evaluating citrus rootstocks for high-density plantings in HLB-endemic conditions</h4><p class="org">ASHS Annual Conference, Denver, CO</p></div></div><div class="row slim"><div class="when">2020</div><div><h4>Field performances of 'Hamlin' orange trees on diploid and tetraploid rootstocks in HLB-endemic conditions</h4><p class="org">Florida State Horticultural Society (FSHS) Annual Meeting, Florida</p></div></div></details></div></div></section><section class="block" id="skills"><div class="wrap grid"><h2>Technical skills</h2><div class="body"><div class="row slim"><div class="when">Programming & Data Analysis</div><p>R, Python, Statistical Modeling, Genomic Analysis, GIS / QGIS</p></div><div class="row slim"><div class="when">Machine Learning & AI</div><p>Deep Learning, Random Forest / XGBoost, Multi-Kernel Models, RRBLUP / GBLUP, Bayesian Methods</p></div><div class="row slim"><div class="when">Remote Sensing & UAV</div><p>UAV Operation (FAA Part 107), Hyperspectral Imaging, Multispectral Sensors, Agisoft Metashape, Pix4D, QGIS, ENVI / Spectral Analysis</p></div><div class="row slim"><div class="when">Plant Science & Breeding</div><p>Quantitative Genetics, GWAS, Genomic Selection, Field Trial Design, Phenotyping Pipelines, Molecular Markers</p></div></div></div></section><section class="block" id="updates"><div class="wrap grid"><h2>Latest updates</h2><div class="body"><div class="feeds"><div class="feed"><div class="feed-h"><h3>LinkedIn</h3><a href="https://www.linkedin.com/in/skunwar3/" target="_blank" rel="noopener">Follow @skunwar3</a></div><div class="feed-box"><iframe loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset='utf-8'&gt;&lt;style&gt;html,body{margin:0;padding:8px;font-family:Inter,Arial,sans-serif;box-sizing:border-box;}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class='sk-ww-linkedin-profile-post' data-embed-id='25696446'&gt;&lt;/div&gt;&lt;script src='https://widgets.sociablekit.com/linkedin-profile-posts/widget.js' defer&gt;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" style="width:100%;height:100%;border:0;display:block;" title="LinkedIn feed"></iframe></div></div><div class="feed"><div class="feed-h"><h3>X</h3><a href="https://twitter.com/SudipKunwar" target="_blank" rel="noopener">Follow @SudipKunwar</a></div><div class="feed-box"><iframe loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset='utf-8'&gt;&lt;style&gt;html,body{margin:0;padding:8px;font-family:Inter,Arial,sans-serif;box-sizing:border-box;}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class='sk-ww-twitter-feed' data-embed-id='25696607'&gt;&lt;/div&gt;&lt;script src='https://widgets.sociablekit.com/twitter-feed/widget.js' defer&gt;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" style="width:100%;height:100%;border:0;display:block;" title="X feed"></iframe></div></div></div></div></div></section><section class="block" id="contact"><div class="wrap grid"><h2>Contact</h2><div class="body"><a class="mail" href="mailto:sudip.kunwar@langston.edu">sudip.kunwar@langston.edu</a><dl class="contact"><div><dt>Phone</dt><dd>(405) 466-3220</dd></div><div><dt>Office</dt><dd>100 Success Ave., Holloway Bldg.<br/>Langston, OK 73050</dd></div></dl><a class="btn dark" href="./assets/documents/Sudip_Kunwar_CV.pdf" download>Download CV</a></div></div></section></main>
+<footer><div class="wrap"><p>© 2026 Sudip Kunwar. Assistant Professor, Langston University.</p></div></footer>
+<script>const nav=document.getElementById('nav'),b=document.getElementById('burger'),l=document.getElementById('links');
+const sc=()=>nav.classList.toggle('scrolled',scrollY>40);sc();addEventListener('scroll',sc,{passive:true});
+b.onclick=()=>{const o=l.classList.toggle('open');nav.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+l.querySelectorAll('a').forEach(a=>a.onclick=()=>{l.classList.remove('open');nav.classList.remove('open');b.setAttribute('aria-expanded',false)});
+const links=[...l.querySelectorAll('a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-35% 0px -60% 0px'});
+document.querySelectorAll('section.block').forEach(s=>spy.observe(s));
+</script></body></html>
