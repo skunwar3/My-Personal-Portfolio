@@ -31,7 +31,7 @@ button{font:inherit;color:inherit}
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
 .nav.scrolled,.nav.open{background:rgba(11,18,16,.97);border-color:rgba(197,173,112,.25)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:4rem;max-width:1400px}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:4rem;max-width:none;padding-left:clamp(1.25rem,2.5vw,2.25rem);padding-right:clamp(1.25rem,2.5vw,2.25rem)}
 .brand{font:500 1.2rem var(--serif);color:#EFEBDD}.brand:hover{color:#fff;text-decoration:none}
 .links{display:flex;gap:1.5rem;list-style:none;padding:0}
 .links a{font:500 .8125rem var(--sans);color:rgba(239,235,221,.78);padding:.4rem 0;border-bottom:2px solid transparent}
@@ -41,14 +41,14 @@ button{font:inherit;color:inherit}
 @media(max-width:900px){.burger{display:block}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(11,18,16,.98);padding:.5rem clamp(1.25rem,4vw,2.5rem) 1.2rem}.links.open{display:flex}.links a{display:block;padding:.75rem 0;font-size:.95rem}}
 /* hero */
 .hero{position:relative;background:var(--ink);color:#EFEBDD;overflow:hidden}
-.hero-img{position:absolute;inset:0 0 0 46%;background:url(./assets/images/hero.jpg) 62% center/cover}
+.hero-img{position:absolute;inset:0 0 0 52%;background:url(./assets/images/hero.jpg) 62% center/cover}
 .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0,rgba(11,18,16,.72) 24%,rgba(11,18,16,.18) 70%,rgba(11,18,16,.05)),linear-gradient(0deg,var(--ink) 0,transparent 30%)}
-.hero .wrap{position:relative;z-index:1;max-width:1400px;padding-top:7rem;padding-bottom:1.8rem}
-.hero-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
-.avatar{--av:clamp(130px,15vw,200px);width:var(--av);height:var(--av);border-radius:50%;object-fit:cover;object-position:center 22%;outline:1px solid rgba(197,173,112,.55);outline-offset:6px}
+.hero .wrap{position:relative;z-index:1;max-width:none;padding-left:clamp(1.25rem,2.5vw,2.25rem);padding-right:clamp(1.25rem,2.5vw,2.25rem);padding-top:7rem;padding-bottom:1.8rem}
+.hero-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.25rem,2.5vw,2.25rem);align-items:center}
+.avatar{--av:clamp(120px,12vw,170px);width:var(--av);height:var(--av);border-radius:50%;object-fit:cover;object-position:center 22%;outline:1px solid rgba(197,173,112,.55);outline-offset:6px}
 .hero h1{font:500 clamp(2.4rem,5vw,3.9rem)/1.05 var(--serif);letter-spacing:-.015em;color:#fff}
 .role{margin-top:1.2rem;font-size:clamp(1.1rem,1.8vw,1.35rem);line-height:1.4;max-width:36ch;color:#fff}
-.tag{margin-top:.8rem;max-width:50ch;color:rgba(239,235,221,.78)}
+.tag{margin-top:.8rem;max-width:44ch;color:rgba(239,235,221,.78)}
 .cta{margin-top:1.6rem;display:flex;gap:.7rem;flex-wrap:wrap}
 .btn{display:inline-block;background:transparent;color:#EFEBDD;border:1px solid rgba(239,235,221,.4);padding:.7rem 1.3rem;border-radius:2px;font:500 .875rem var(--sans);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
 .btn:hover{border-color:var(--gold);background:rgba(197,173,112,.14);color:#fff;text-decoration:none}
@@ -214,7 +214,7 @@ html{scroll-behavior:auto}
 <h1>Sudip Kunwar, Ph.D.</h1>
 <p class="role">Assistant Professor of Precision Agriculture, Sherman Lewis School of Agriculture and Applied Sciences, Langston University</p>
 <p class="tag">Artificial intelligence, UAV remote sensing, plant phenomics, and quantitative genetics for data-driven agricultural innovation.</p>
-<div class="cta"><a class="btn gold" href="./assets/documents/Sudip_Kunwar_CV.pdf" download>Download CV</a><a class="btn" href="#research">Research</a><a class="btn" href="#contact">Contact</a></div></div></div>
+<div class="cta"><a class="btn" href="./assets/documents/Sudip_Kunwar_CV.pdf" download>Download CV</a><a class="btn" href="#research">Research</a><a class="btn" href="#contact">Contact</a></div></div></div>
 <div class="metrics"><div class="m"><a href="https://scholar.google.com/citations?user=iSagvUEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="450 plus citations on Google Scholar"><b>450+</b><span>citations</span></a><a href="https://scholar.google.com/citations?user=iSagvUEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="h-index 7 on Google Scholar"><b>7</b><span>h-index</span></a></div>
 <div class="soc"><a href="https://github.com/skunwar3" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg></a><a href="https://scholar.google.com/citations?user=iSagvUEAAAAJ&hl=en" aria-label="Google Scholar" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-gs"/></svg></a><a href="https://www.researchgate.net/profile/Sudip-Kunwar-2" aria-label="ResearchGate" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-rg"/></svg></a><a href="https://www.linkedin.com/in/skunwar3/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-li"/></svg></a><a href="https://twitter.com/SudipKunwar" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></a></div></div></div></section>
 <div class="vbar" aria-hidden="true"></div>
@@ -271,7 +271,7 @@ html{scroll-behavior:auto}
 
 <footer id="contact"><div class="wrap"><div class="ft">
 <div><h2>Contact</h2><a class="mail" href="mailto:sudip.kunwar@langston.edu">sudip.kunwar@langston.edu</a><p style="margin-top:1.2rem">Assistant Professor of Precision Agriculture<br>Sherman Lewis School of Agriculture and Applied Sciences<br>Langston University</p></div>
-<div><h2>Office</h2><p>100 Success Ave., Holloway Bldg.<br>P.O. Box 1730<br>Langston, OK 73050<br><a href="tel:+14054663220">(405) 466-6179</a></p><p style="margin-top:1.2rem"><a class="btn gold" href="./assets/documents/Sudip_Kunwar_CV.pdf" download>Download CV</a></p></div>
+<div><h2>Office</h2><p>100 Success Ave., Holloway Bldg.<br>P.O. Box 1730<br>Langston, OK 73050<br><a href="tel:+14054663220">(405) 466-6179</a></p><p style="margin-top:1.2rem"><a class="btn" href="./assets/documents/Sudip_Kunwar_CV.pdf" download>Download CV</a></p></div>
 <div><h2>Profiles</h2><ul class="flinks"><li><a href="https://scholar.google.com/citations?user=iSagvUEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li><li><a href="https://www.researchgate.net/profile/Sudip-Kunwar-2" target="_blank" rel="noopener noreferrer">ResearchGate</a></li><li><a href="https://www.linkedin.com/in/skunwar3/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/skunwar3" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://twitter.com/SudipKunwar" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li></ul></div>
 </div><p class="copy">© 2026 Sudip Kunwar. Langston University.</p></div></footer>
 
