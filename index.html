@@ -170,9 +170,17 @@ dialog{border:0;border-radius:3px;padding:0;width:min(880px,94vw);max-height:88v
 .x{background:var(--ink);color:#EFEBDD;border:0;padding:.5rem 1rem;border-radius:2px;font:500 .8125rem var(--sans);cursor:pointer}.x:hover{background:var(--forest)}
 .db{padding:1.2rem 1.5rem 1.6rem}.db p.t{font:400 1rem/1.7 var(--serif);margin-bottom:.9rem}
 .db .al:first-of-type{border-top:0}
-.feeds{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}.feeds h3{font:500 1.15rem var(--serif);margin-bottom:.6rem}
-.feed-box{height:520px;border:1px solid var(--rule);background:#fff;overflow:hidden}.feed-box iframe{width:100%;height:100%;border:0}
-@media(max-width:760px){.feeds{grid-template-columns:1fr}}
+.feeds{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.feed{background:#FBFAF6;border:1px solid var(--rule);border-top:4px solid var(--c);display:flex;flex-direction:column}
+.feed header{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.1rem;border-bottom:1px solid var(--rule)}
+.feed h3{display:flex;align-items:center;gap:.55rem;font:500 1.1rem var(--serif)}
+.feed header a{font:500 .8125rem var(--sans);border-bottom:2px solid transparent;border-image:var(--vg) 1}
+.feed-box{position:relative;height:560px;background:#fff}
+.feed-box::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(0deg,#fff,transparent);pointer-events:none}
+.feed-box iframe{position:relative;width:100%;height:100%;border:0;display:block}
+.fb{position:absolute;inset:0;display:grid;place-items:center;font:400 .875rem var(--sans);color:var(--muted)}
+.ff{padding:.6rem 1.1rem;border-top:1px solid var(--rule);font:400 .8125rem var(--sans);color:var(--muted)}
+@media(max-width:760px){.feeds{grid-template-columns:1fr}.feed-box{height:480px}}
 #lb{width:min(1040px,96vw);background:var(--ink);color:#EFEBDD}#lb .dh{background:var(--ink)}#lb .dh h2{font:500 1rem var(--sans);color:rgba(239,235,221,.75)}
 #lb .x{background:var(--forest)}
 .lbs{position:relative;background:#000}.lbs img{width:100%;max-height:72vh;object-fit:contain;margin:0 auto}
@@ -266,12 +274,16 @@ html{scroll-behavior:auto}
 <div class="sk rv" style="--c:var(--v5)"><h3>Plant Sciences and Crop Phenotyping</h3><ul><li>Quantitative genetics, GWAS</li><li>Genomic selection</li><li>Field trial design</li><li>Phenotyping pipelines</li><li>Molecular markers</li></ul></div>
 </div></div></section>
 
-<section class="sec" id="updates"><div class="wrap"><div class="sh rv"><div><h2>Updates</h2><p>Recent posts from LinkedIn and X.</p></div><button class="more" data-dlg="updates">View All Updates</button></div></div></section>
+<section class="sec" id="updates"><div class="wrap"><div class="sh rv"><div><h2>Updates</h2><p>Recent posts from LinkedIn and X. Scroll inside each panel for more.</p></div></div>
+<div class="feeds">
+<article class="feed rv" style="--c:var(--v2)"><header><h3><svg class="ic" aria-hidden="true"><use href="#i-li"/></svg>LinkedIn</h3><a href="https://www.linkedin.com/in/skunwar3/" target="_blank" rel="noopener noreferrer">Follow</a></header><div class="feed-box" id="feedLi" data-kind="linkedin"><p class="fb">Loading posts…</p></div><p class="ff">Posts not showing? <a href="https://www.linkedin.com/in/skunwar3/" target="_blank" rel="noopener noreferrer">Open LinkedIn</a></p></article>
+<article class="feed rv" style="--c:var(--v4)"><header><h3><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>X</h3><a href="https://twitter.com/SudipKunwar" target="_blank" rel="noopener noreferrer">Follow</a></header><div class="feed-box" id="feedX" data-kind="x"><p class="fb">Loading posts…</p></div><p class="ff">Posts not showing? <a href="https://twitter.com/SudipKunwar" target="_blank" rel="noopener noreferrer">Open X</a></p></article>
+</div><noscript><p>Follow on <a href="https://www.linkedin.com/in/skunwar3/">LinkedIn</a> and <a href="https://twitter.com/SudipKunwar">X</a>.</p></noscript></div></section>
 </main>
 
 <footer id="contact"><div class="wrap"><div class="ft">
 <div><h2>Contact</h2><a class="mail" href="mailto:sudip.kunwar@langston.edu">sudip.kunwar@langston.edu</a><p style="margin-top:1.2rem">Assistant Professor of Precision Agriculture<br>Sherman Lewis School of Agriculture and Applied Sciences<br>Langston University</p></div>
-<div><h2>Office</h2><p>100 Success Ave., Holloway Bldg.<br>P.O. Box 1730<br>Langston, OK 73050<br><a href="tel:+14054663220">(405) 466-6179</a></p><p style="margin-top:1.2rem"><a class="btn" href="./assets/documents/Sudip_Kunwar_CV.pdf" download>Download CV</a></p></div>
+<div><h2>Office</h2><p>100 Success Ave., Holloway Bldg.<br>P.O. Box 1730<br>Langston, OK 73050<br><a href="tel:+14054663220">(405) 466-3220</a></p><p style="margin-top:1.2rem"><a class="btn" href="./assets/documents/Sudip_Kunwar_CV.pdf" download>Download CV</a></p></div>
 <div><h2>Profiles</h2><ul class="flinks"><li><a href="https://scholar.google.com/citations?user=iSagvUEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li><li><a href="https://www.researchgate.net/profile/Sudip-Kunwar-2" target="_blank" rel="noopener noreferrer">ResearchGate</a></li><li><a href="https://www.linkedin.com/in/skunwar3/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://github.com/skunwar3" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://twitter.com/SudipKunwar" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li></ul></div>
 </div><p class="copy">© 2026 Sudip Kunwar. Langston University.</p></div></footer>
 
@@ -385,8 +397,6 @@ const DLG={
  exp:["Experience",()=>`<div class="tl">${EXP.map(exH).join("")}</div><h3 class="h3">Teaching</h3><div class="tl"><div class="it"><span class="when">2026</span><h4>Instructor, Langston University</h4><ul><li>SHAP5644 Precision Agriculture (graduate), Spring and Fall 2026</li><li>PSRS4343 Plant Breeding, Spring 2026</li></ul></div><div class="it"><span class="when">Spring 2022 – Spring 2025</span><h4>Teaching Assistant, University of Florida</h4><ul><li>AGR4320/5321 Plant Breeding/Genetic Improvement of Plants, AGR5307 Molecular Genetics for Crop Improvement, and PLS3004C Principles of Plant Science</li></ul></div></div><h3 class="h3">Student mentorship</h3><p class="t">Mentored more than ten undergraduate students at Langston University in research and professional development. One mentee received first place in poster presentation at PAWC (2026), and two mentees received second-place awards in oral and poster presentations at the ARD Conference (2026).</p><h3 class="h3">Professional service and affiliations</h3><div class="tl"><div class="it"><h4>Manuscript reviewer</h4><p class="org">The Plant Genome, Frontiers in Plant Science, Precision Agriculture, Plant Phenomics, The Plant Phenome, HortScience, Agricultural Systems, Remote Sensing, Smart Agricultural Technology, Scientific Reports</p></div><div class="it"><h4>Competition judge</h4><p class="org">Student Oral Presentation Competition, CANVAS 2025, Crop Science Society of America</p></div><div class="it"><h4>Memberships</h4><p class="org">Tri-Societies (Agronomy, Crop Science, Soil Science) since 2021; National Association of Plant Breeding since 2021; American Society for Horticultural Science since 2019; Florida State Horticultural Society 2019–2021</p></div><div class="it"><h4>Student leadership</h4><p class="org">President, Nepalese Student Association, University of Florida, 2023–2024; Vice President, Plant Science Council, 2021–2022</p></div></div>`],
  projects:["Research Projects",()=>`<p class="note">Funded awards and pending proposals are listed separately. Pending proposals are under review and are not funded awards.</p><h3 class="yr">Funded</h3><div class="al" style="grid-template-columns:1fr"><div><b>Merit, Mentorship, and Workforce Development in the Food and Agricultural Sciences: The Langston University 1890 Scholars Program</b><small>USDA-NIFA, $5,557,890, 2026–2031, Award No. 2027-38430-47568. Co-PI</small></div></div><div class="al" style="grid-template-columns:1fr"><div><b>Spectral Imaging-Enabled Genomic Insights to Drive Accelerated Breeding for Heat Stress Resilience in Tomato</b><small>USDA-NIFA-AFRI, $296,484, 2026–2028, Award No. 2026-67014-46810. Co-PI</small></div></div><h3 class="yr">Pending proposals (not funded)</h3>`+PEND.map(p=>`<div class="al" style="grid-template-columns:1fr"><div><b>${p[0]}</b><small>${p[1]}, ${p[2]} proposed, ${p[3]}. ${p[4]}</small></div></div>`).join("")],
  bio:["Biography",()=>`<p class="t">Sudip Kunwar is an agricultural scientist and Assistant Professor of Precision Agriculture at Langston University, specializing in phenomics, quantitative genetics, artificial intelligence, machine learning, and precision agriculture.</p><p class="t">His research integrates UAV-derived hyperspectral phenomic data, genomic markers, and environmental covariates for predictive modeling of crop traits in wheat and oat, and applies UAV imagery and machine learning to citrus nutrient assessment. His experience spans field-based crop evaluation, sensor data acquisition, genomic prediction, teaching, and student mentoring.</p><p class="t">He earned his Ph.D. in Plant Breeding (Phenomics and Quantitative Genetics) and M.S. in Horticultural Sciences from the University of Florida, and a B.Sc. in Agriculture from the Agriculture and Forestry University in Chitwan, Nepal. At Langston he teaches graduate and undergraduate courses, mentors undergraduate researchers, and develops precision-agriculture and AI-informed decision tools, including the Plant Health Analyzer.</p>`],
- updates:["Updates",()=>{const f=(c,id,s)=>`<iframe loading="lazy" title="${c} feed" srcdoc="<!DOCTYPE html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:8px;font-family:Inter,Arial,sans-serif;box-sizing:border-box}</style></head><body><div class='${c}' data-embed-id='${id}'></div><script src='https://widgets.sociablekit.com/${s}/widget.js' defer><\/script></body></html>"></iframe>`;
-  return `<div class="feeds"><div><h3>LinkedIn</h3><div class="feed-box">${f("sk-ww-linkedin-profile-post","25696446","linkedin-profile-posts")}</div></div><div><h3>X</h3><div class="feed-box">${f("sk-ww-twitter-feed","25696607","twitter-feed")}</div></div></div>`}]
 };
 const dlg=$("#dlg");
 $$("[data-dlg]").forEach(b=>b.onclick=()=>{const d=DLG[b.dataset.dlg];$("#dT").textContent=d[0];$("#dB").innerHTML=d[1]();dlg.querySelector(".db").scrollTop=0;dlg.showModal()});
@@ -410,6 +420,11 @@ function openLB(i){show(i);lb.showModal()}
 lb.querySelector(".p").onclick=()=>show(cur-1);lb.querySelector(".n").onclick=()=>show(cur+1);
 lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1)});
 let tx=0;li.addEventListener("touchstart",e=>tx=e.changedTouches[0].clientX,{passive:true});li.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))},{passive:true});
+/* ---- inline social feeds, loaded when the section nears the viewport ---- */
+const FEEDS={linkedin:["sk-ww-linkedin-profile-post","25696446","linkedin-profile-posts"],x:["sk-ww-twitter-feed","25696607","twitter-feed"]};
+function loadFeed(box){const[c,id,sl]=FEEDS[box.dataset.kind];const f=document.createElement("iframe");f.title=box.dataset.kind+" feed";f.loading="lazy";
+f.srcdoc=`<!DOCTYPE html><html><head><meta charset='utf-8'><style>html,body{margin:0;padding:8px;font-family:Inter,Arial,sans-serif;box-sizing:border-box}</style></head><body><div class='${c}' data-embed-id='${id}'></div><script src='https://widgets.sociablekit.com/${sl}/widget.js' defer><\/script></body></html>`;box.append(f)}
+{const bx=$$(".feed-box");if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){loadFeed(e.target);io.unobserve(e.target)}}),{rootMargin:"400px 0px"});bx.forEach(b=>io.observe(b))}else bx.forEach(loadFeed)}
 /* ---- slide-in from the right, triggered by vertical scroll position ---- */
 if(document.documentElement.classList.contains("js")){
 let rv=$$(".rv"),tick=false;
