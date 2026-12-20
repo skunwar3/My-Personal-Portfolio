@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="./assets/images/background1.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
 <style>:root{--g9:#0b1912;--ink:#16241c;--ink2:#46544b;--paper:#f6f5ef;--rule:#d8d5c5;--brass:#876220;--gold:#d6ae58;--sand:#efe9d8;--serif:'Newsreader',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
 *,*::before,*::after{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
@@ -157,6 +158,30 @@ dialog{border:0;border-radius:3px;padding:0;width:min(860px,94vw);max-height:88v
 .cta{gap:.8rem}
 .cta .btn,.cta .lnk{display:inline-block;background:transparent;color:var(--sand);border:1px solid rgba(239,233,216,.4);padding:.8rem 1.4rem;border-radius:2px;font:500 .9rem var(--sans);transition:border-color .2s,background .2s}
 .cta .btn:hover,.cta .lnk:hover{border-color:var(--gold);background:rgba(214,174,88,.14);color:#fff;text-decoration:none}
+
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes kb{from{transform:scale(1.08);opacity:.5}}
+@keyframes dlg{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@keyframes fade{from{opacity:0}}
+.hero .avatar{--k:0}.hero h1{--k:1}.hero .role{--k:2}.hero .tag{--k:3}.hero .cta{--k:4}.hero .metrics{--k:5}
+.hero .avatar,.hero h1,.hero .role,.hero .tag,.hero .cta,.hero .metrics{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k)*110ms + 100ms)}
+.hero-img{animation:kb 2.6s cubic-bezier(.2,.6,.2,1) both}
+.card h2{position:relative;padding-bottom:.55rem}
+.card h2::after{content:"";position:absolute;left:0;bottom:0;width:2.4rem;height:1px;background:var(--gold);transform-origin:left;transition:width .5s ease}
+.card:hover h2::after{width:4.2rem}
+.card:not(.dark){transition:border-color .3s,box-shadow .35s,transform .35s,opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.card:not(.dark):hover{border-color:rgba(176,132,45,.65);box-shadow:0 22px 44px -26px rgba(11,25,18,.4)}
+.js .card{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),border-color .3s,box-shadow .35s}
+.js .card.in{opacity:1;transform:none}
+.js .card.in:not(.dark):hover{transform:translateY(-3px);transition-delay:0s}
+.js .ri{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease;transition-delay:calc(var(--d,0s) + .3s + var(--i,0)*60ms)}
+.js .card.in .ri{opacity:1;transform:none}
+.mini b,.mpub a{transition:color .25s}.mini:hover b,.mpub a:hover{color:var(--brass);text-decoration:none}
+#focus li{transition:border-color .25s,color .25s,background .25s}#focus li:hover{border-color:var(--gold);color:var(--ink);background:rgba(214,174,88,.1)}
+.track img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.track img:hover{transform:scale(1.03)}
+dialog[open]{animation:dlg .35s cubic-bezier(.2,.7,.2,1)}dialog[open]::backdrop{animation:fade .35s ease}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <header class="nav" id="nav"><div class="wrap"><a class="brand" href="#top">Sudip Kunwar</a>
 <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
@@ -210,4 +235,13 @@ const open=()=>{lbImg.src=g.src;lbImg.alt=g.caption;lbCap.textContent=g.caption;
 im.onclick=open;im.onkeydown=e=>{if(e.key==='Enter')open()};const c=document.createElement('figcaption');c.textContent=g.caption;f.append(im,c);if(dup)f.setAttribute('aria-hidden','true');return f};
 GLIMPSES.forEach((g,i)=>T.append(mk(g,i,false)));GLIMPSES.forEach((g,i)=>T.append(mk(g,i,true)));
 T.style.animationDuration=Math.max(30,GLIMPSES.length*9)+'s';
+
+if(document.documentElement.classList.contains('js')){
+const cards=[...document.querySelectorAll('.card')];
+cards.forEach(c=>c.querySelectorAll('.mini,.mpub,.sk,.prose p,#focus li,.more,.soc a').forEach((e,i)=>{e.classList.add('ri');e.style.setProperty('--i',i)}));
+const io=new IntersectionObserver(es=>{let k=0;es.filter(e=>e.isIntersecting).forEach(e=>{const t=e.target;t.style.setProperty('--d',(k++*.12)+'s');t.classList.add('in');io.unobserve(t);setTimeout(()=>t.style.setProperty('--d','0s'),1800)})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+cards.forEach(c=>io.observe(c));
+document.querySelectorAll('.m b').forEach(b=>{const m=b.textContent.match(/^(\d+)(.*)$/);if(!m)return;const n=+m[1],s=m[2],t0=performance.now()+700;
+const f=t=>{const p=Math.min(Math.max((t-t0)/1400,0),1);b.textContent=Math.round(n*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)};b.textContent='0'+s;requestAnimationFrame(f)});
+}
 </script></body></html>
