@@ -153,6 +153,10 @@ dialog{border:0;border-radius:3px;padding:0;width:min(860px,94vw);max-height:88v
 .nav .wrap,.hero .wrap{max-width:none;padding-left:clamp(1.25rem,3.5vw,3.5rem);padding-right:clamp(1.25rem,3.5vw,3.5rem)}
 .hero-img{inset:0 0 0 50%;filter:saturate(.8) brightness(.9)}
 .hero-img::after{background:linear-gradient(90deg,var(--g9) 0,rgba(11,25,18,.6) 22%,rgba(11,25,18,.12) 65%,transparent),linear-gradient(0deg,var(--g9) 0,transparent 26%)}
+/* hero buttons: one consistent style */
+.cta{gap:.8rem}
+.cta .btn,.cta .lnk{display:inline-block;background:transparent;color:var(--sand);border:1px solid rgba(239,233,216,.4);padding:.8rem 1.4rem;border-radius:2px;font:500 .9rem var(--sans);transition:border-color .2s,background .2s}
+.cta .btn:hover,.cta .lnk:hover{border-color:var(--gold);background:rgba(214,174,88,.14);color:#fff;text-decoration:none}
 </style></head><body>
 <header class="nav" id="nav"><div class="wrap"><a class="brand" href="#top">Sudip Kunwar</a>
 <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
