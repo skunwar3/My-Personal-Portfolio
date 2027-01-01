@@ -451,7 +451,7 @@ f.srcdoc=`<!DOCTYPE html><html><head><meta charset='utf-8'><style>html,body{marg
    GC_CODE: the "xxx" in xxx.goatcounter.com. Empty = counting is off.
    The map stays hidden until VIS_MIN visits; add ?visitors=preview to the address to see it sooner.
    Data: assets/data/visitors.json, refreshed daily by .github/workflows/visitors.yml */
-const GC_CODE="",VIS_MIN=100;
+const GC_CODE="kunwarmax",VIS_MIN=100;
 if(GC_CODE){const s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.dataset.goatcounter=`https://${GC_CODE}.goatcounter.com/count`;document.head.append(s)}
 let VIS={total:0,countries:[]};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`),num=v=>v.toLocaleString("en-US");
